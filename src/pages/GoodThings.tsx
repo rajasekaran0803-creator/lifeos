@@ -40,7 +40,7 @@ export function GoodThings() {
         <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
           <label htmlFor="gt" className="sr-only">Good thing</label>
           <input id="gt" value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Client paid early" autoComplete="off" className="flex-1 bg-transparent outline-none font-semibold placeholder:text-[#A8A8A1] min-w-0" />
-          <button disabled={!text.trim()} className="h-11 px-5 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
+          <button disabled={!text.trim()} className="h-11 px-5 rounded-full btn-primary font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
         </div>
         <div role="radiogroup" aria-label="Category" className="flex gap-2 flex-wrap">{GOOD_CATS.map((c) => <button type="button" key={c.id} role="radio" aria-checked={cat === c.id} onClick={() => setCat(c.id)} className={cn('h-10 px-4 rounded-full text-xs font-extrabold', cat === c.id ? 'bg-lav text-[#1F1F1F]' : 'bg-white/10')}>{c.label}</button>)}</div>
       </form>
@@ -56,7 +56,7 @@ export function GoodThings() {
           {dayItems.map((g) => (
             <li key={g.id} className={cn('rounded-[28px] p-4 flex items-center gap-3', tone(g.category))}>
               <Icon n="spark" size={20} /><span className="flex-1 font-bold">{g.text}</span><span className="text-xs font-extrabold opacity-70">{GOOD_CATS.find((c) => c.id === g.category)!.label}</span>
-              <button onClick={() => { deleteGood(g.id); push('Removed', () => restoreGood(g.id)) }} aria-label={`Delete ${g.text}`} className="w-11 h-11 grid place-items-center rounded-full opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+              <button onClick={() => { deleteGood(g.id); push('Removed', () => restoreGood(g.id)) }} aria-label={`Delete ${g.text}`} className="w-11 h-11 grid place-items-center rounded-full btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
             </li>))}
         </ul>
         {!dayItems.length && <p className="text-mu font-semibold">{day === today ? 'Nothing yet today. Even small things count.' : 'Nothing recorded for this day.'}</p>}

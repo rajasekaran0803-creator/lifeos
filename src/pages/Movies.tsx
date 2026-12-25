@@ -36,7 +36,7 @@ export function Movies() {
         <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
           <label htmlFor="mt" className="sr-only">Title</label>
           <input id="mt" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Add a movie or series" autoComplete="off" className="flex-1 bg-transparent outline-none font-semibold placeholder:text-[#A8A8A1] min-w-0" />
-          <button disabled={!title.trim()} className="h-11 px-5 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
+          <button disabled={!title.trim()} className="h-11 px-5 rounded-full btn-primary font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
         </div>
         <div className="flex gap-2 items-center flex-wrap">
           <div role="radiogroup" aria-label="Type" className="flex gap-2">
@@ -64,7 +64,7 @@ export function Movies() {
               <div className="flex items-start gap-3">
                 <span className="w-11 h-11 rounded-full bg-[#232323] text-lime grid place-items-center shrink-0"><Icon n="film" size={18} /></span>
                 <button onClick={() => setOpen(isOpen ? null : m.id)} aria-expanded={isOpen} className="flex-1 text-left min-h-11"><div className="font-extrabold text-lg leading-snug">{m.title}</div><div className="text-xs font-bold opacity-70 capitalize">{m.kind}{m.year ? ` · ${m.year}` : ''}{m.watchedAt ? ` · watched ${new Date(m.watchedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</div></button>
-                <button onClick={() => { deleteMovie(m.id); push(`${m.title} deleted`, () => restoreMovie(m.id)) }} aria-label={`Delete ${m.title}`} className="w-11 h-11 grid place-items-center rounded-full opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+                <button onClick={() => { deleteMovie(m.id); push(`${m.title} deleted`, () => restoreMovie(m.id)) }} aria-label={`Delete ${m.title}`} className="w-11 h-11 grid place-items-center rounded-full btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
               </div>
               {m.status === 'watched' ? (
                 <div className="flex items-center gap-2 flex-wrap pl-14"><Stars label={`Rating for ${m.title}`} value={m.rating} onPick={(n) => updateMovie(m.id, { rating: n })} />

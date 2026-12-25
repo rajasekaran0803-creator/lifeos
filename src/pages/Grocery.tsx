@@ -25,7 +25,7 @@ export function Grocery() {
         className={cn('w-10 h-10 rounded-full grid place-items-center border-2 border-current shrink-0', g.checked && 'bg-[#232323] text-lime border-transparent')}>{g.checked && <Icon n="check" size={17} sw={3} />}</button>
       <span className={cn('flex-1 font-extrabold', g.checked && 'line-through')}>{g.name}</span>
       {g.qty && <span className="px-3 py-1 rounded-full bg-lime text-[#1F1F1F] text-xs font-extrabold">{g.qty}</span>}
-      <button onClick={() => { deleteGrocery(g.id); push(`${g.name} removed`, () => restoreGrocery(g.id)) }} aria-label={`Remove ${g.name}`} className="w-11 h-11 grid place-items-center rounded-full opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+      <button onClick={() => { deleteGrocery(g.id); push(`${g.name} removed`, () => restoreGrocery(g.id)) }} aria-label={`Remove ${g.name}`} className="w-11 h-11 grid place-items-center rounded-full btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
     </li>
   )
   return (
@@ -35,7 +35,7 @@ export function Grocery() {
         <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
           <label htmlFor="gi" className="sr-only">Add a grocery item</label>
           <input id="gi" value={text} onChange={(e) => setText(e.target.value)} placeholder="Add an item, e.g. 2 kg rice" autoComplete="off" className="flex-1 bg-transparent outline-none font-semibold placeholder:text-[#A8A8A1] min-w-0" />
-          <button disabled={!text.trim()} className="h-11 px-5 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
+          <button disabled={!text.trim()} className="h-11 px-5 rounded-full btn-primary font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
         </div>
         <div role="radiogroup" aria-label="Aisle" className="flex gap-2 flex-wrap">
           {AISLES.map((a) => <button type="button" key={a} role="radio" aria-checked={aisle === a} onClick={() => setAisle(a)} className={cn('h-10 px-4 rounded-full text-xs font-extrabold', aisle === a ? 'bg-lav text-[#1F1F1F]' : 'bg-white/10')}>{a}</button>)}

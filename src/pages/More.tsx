@@ -12,13 +12,13 @@ export function More() {
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-mu px-1">{g.title}</h2>
           {items.map((i) => (
             <Link key={i.to} to={i.to} className="rounded-[28px] bg-sf p-5 flex items-center gap-4 min-h-20">
-              <span className="w-12 h-12 rounded-full bg-lime text-[#1F1F1F] grid place-items-center"><Icon n={i.icon} /></span>
+              <span className="w-12 h-12 rounded-full btn-primary grid place-items-center"><Icon n={i.icon} /></span>
               <span className="flex-1"><b className="block text-lg">{i.label}</b><span className="text-sm text-mu font-semibold">{SUB[i.to]}</span></span>
               <Icon n="arrow" size={18} />
             </Link>))}
         </section>) : null })}
       <Link to="/settings" className="rounded-[28px] bg-sf p-5 flex items-center gap-4 min-h-20">
-        <span className="w-12 h-12 rounded-full bg-lime text-[#1F1F1F] grid place-items-center"><Icon n="settings" /></span>
+        <span className="w-12 h-12 rounded-full btn-primary grid place-items-center"><Icon n="settings" /></span>
         <span className="flex-1"><b className="block text-lg">Settings</b><span className="text-sm text-mu font-semibold">Theme, account, backup</span></span><Icon n="arrow" size={18} />
       </Link>
     </div>

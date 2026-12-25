@@ -6,7 +6,10 @@ import { QuickAdd } from '../components/QuickAdd'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { appendToToday } from '../db/modules'
-import { addGood } from '../db/more'
+import { addGood, saveThought } from '../db/more'
+import { useNavigate } from 'react-router-dom'
+import { hourLabel } from '../lib/thoughts'
+import { useThoughtCfg } from '../store/thoughts'
 import { useHabitData } from './Habits'
 import { scheduledOn, currentStreak } from '../lib/habits'
 import { toggleCheckin } from '../db/habits'
@@ -59,6 +62,7 @@ export function Dashboard() {
           <button disabled={!cap.trim()} className="h-12 px-5 rounded-full bg-[#232323] text-[#F2F2EE] font-extrabold text-sm disabled:opacity-40">Save</button></div>
         <p className="text-xs font-bold text-mu min-h-4" aria-live="polite">{capped ? 'Added to today’s journal.' : ''}</p>
       </form>
+      <CheckInCard />
       <form aria-label="Good thing today" onSubmit={async (e) => { e.preventDefault(); if (!gt.trim()) return; await addGood(gt); setGt('') }} className="rounded-[32px] bg-lav text-[#1F1F1F] p-5 flex flex-col gap-2">
         <label htmlFor="gtd" className="font-extrabold">Good thing today? <span className="font-bold opacity-70">{goodToday.length ? `${goodToday.length} so far` : ''}</span></label>
         <div className="flex gap-2"><input id="gtd" value={gt} onChange={(e) => setGt(e.target.value)} placeholder="Something good that happened" autoComplete="off" className="flex-1 min-w-0 h-12 rounded-full bg-white/60 px-5 font-semibold placeholder:text-[#4a4a47]" />
@@ -85,5 +89,19 @@ export function Dashboard() {
         </section>
       </div>
     </div>
+  )
+}
+
+function CheckInCard() {
+  const nav = useNavigate(); const cfg = useThoughtCfg(); const h = new Date().getHours(); const today = todayISO()
+  const cur = useLiveQuery(async () => (await db.thoughts.where('[date+hour]').equals([today, h]).toArray()).find((t) => !t.deletedAt), [today, h])
+  const pick = async (tone: 'positive' | 'neutral' | 'negative') => { await saveThought(tone); if (tone === 'negative') nav('/thoughts') }
+  const B = [['positive', 'Positive', 'bg-lime text-[#1F1F1F]'], ['neutral', 'Neutral', 'bg-sf2 text-tx'], ['negative', 'Negative', 'btn-danger']] as const
+  return (
+    <section aria-label="Thought check-in" className="rounded-[32px] bg-sf border border-bd p-5 flex flex-col gap-3">
+      <div className="flex items-center justify-between"><h2 className="font-extrabold text-xl">{hourLabel(h)} check-in</h2><Link to="/thoughts" className="text-sm font-extrabold underline min-h-11 flex items-center">Thoughts</Link></div>
+      <p className="font-bold">{cur ? `Logged as ${cur.tone}. Tap to change.` : 'What are you thinking right now?'}{(h < cfg.start || h > cfg.end) && <span className="text-mu"> (outside active hours)</span>}</p>
+      <div className="grid grid-cols-3 gap-2">{B.map(([id, l, c]) => <button key={id} onClick={() => pick(id)} aria-pressed={cur?.tone === id} className={cn('h-12 rounded-full font-extrabold text-sm', c, cur?.tone === id && 'ring-4 ring-lav')}>{l}</button>)}</div>
+    </section>
   )
 }

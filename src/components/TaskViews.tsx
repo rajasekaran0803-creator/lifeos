@@ -21,7 +21,7 @@ function Nav({ label, onPrev, onNext, onToday }: { label: string; onPrev: () => 
       <button onClick={onPrev} aria-label="Previous" className={b}><span className="rotate-180"><Icon n="arrow" size={18} /></span></button>
       <h2 className="flex-1 text-center text-xl font-extrabold" aria-live="polite">{label}</h2>
       <button onClick={onNext} aria-label="Next" className={b}><Icon n="arrow" size={18} /></button>
-      <button onClick={onToday} className="h-11 px-4 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm">Today</button>
+      <button onClick={onToday} className="h-11 px-4 rounded-full btn-secondary font-extrabold text-sm">Today</button>
     </div>
   )
 }
@@ -38,7 +38,7 @@ export function DayView() {
     <div className="flex flex-col gap-4">
       <Nav label={friendlyDate(day)} onPrev={() => shift(-1)} onNext={() => shift(1)} onToday={() => setDay(today)} />
       <QuickAdd defaults={{ dueDate: day, status: 'todo' }} hint={`New tasks go to ${friendlyDate(day)} unless you type another date.`} />
-      {overdue.length > 0 && <section aria-label="Overdue" className="flex flex-col gap-3"><h3 className="font-extrabold text-danger">Overdue ({overdue.length})</h3>{overdue.map((t) => <TaskCard key={t.id} t={t} />)}</section>}
+      {overdue.length > 0 && <section aria-label="Overdue" className="flex flex-col gap-3"><h3 className="font-extrabold text-danger dark:text-[#FCA5A5]">Overdue ({overdue.length})</h3>{overdue.map((t) => <TaskCard key={t.id} t={t} />)}</section>}
       <section aria-label={`Tasks for ${day}`} className="flex flex-col gap-3">
         <div className="flex items-center justify-between"><h3 className="font-extrabold">Planned</h3><Count ts={list} /></div>
         {list.map((t) => <TaskCard key={t.id} t={t} conflict={conflicts.has(t.id)} />)}

@@ -78,3 +78,11 @@ Not done yet (next)
 
 ## Run
 npm install · npm run dev · npm test · npm run build
+- Design polish: unified button system (primary/secondary/danger), neutral task cards with priority tags, one meaning per color, accessible red (#B91C1C).
+- Thoughts: hourly check-in (positive / neutral / negative), reframe for negative thoughts, day timeline, 7-day insight, affirmations, active hours, Dashboard card, Weekly review line. Syncs as kind `thought`.
+- Timer & alarms: custom alarms (days, on/off), hourly check-in alarm, Focus (25+5, 50+10, custom), Timer, Rest (also a Rest button on each workout), ring screen with snooze, floating timer chip, sound + notification while the app is open. Syncs as kind `alarm`. Focus totals are stored on this device only.
+- Phone reminders: Timer & alarms -> Download calendar file (.ics with alerts) so the phone calendar rings when LifeOS is closed.
+- Known limit: a web app cannot ring when fully closed. Real push notifications (Supabase) are a later step.
+- Logo C (ring + check) in sidebar, login page, favicon, PWA icons (192, 512, maskable, Apple touch icon).
+- Login page: sign in, create account, forgot password (emailed link + "choose a new password" screen), show/hide password, "Use without an account" (remembered on the device). Shown on first open and after sign out; signed-in users go straight to the app. Only active when the Supabase variables are set.
+- Password reset needs Supabase -> Authentication -> URL Configuration: Site URL and Redirect URL = https://rajasekaran0803-creator.github.io/lifeos/

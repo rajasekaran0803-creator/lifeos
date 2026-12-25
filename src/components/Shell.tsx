@@ -1,4 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { Logo } from './Logo'
+import { TimerChip } from './TimerChip'
 import { Icon } from './Icon'
 import { cn } from '../lib/cn'
 import { useSel } from '../store/selection'
@@ -14,6 +16,8 @@ export const NAV_GROUPS = [
     { to: '/review', label: 'Weekly review', icon: 'review', m: false }] },
   { title: 'Grow', items: [
     { to: '/habits', label: 'Habits', icon: 'flame', m: true },
+    { to: '/thoughts', label: 'Thoughts', icon: 'bulb', m: false },
+    { to: '/timer', label: 'Timer & alarms', icon: 'timer', m: false },
     { to: '/goals', label: 'Goals', icon: 'target', m: false },
     { to: '/workouts', label: 'Workouts', icon: 'dumbbell', m: false },
     { to: '/learning', label: 'Learning', icon: 'learn', m: false }] },
@@ -39,7 +43,7 @@ export function Shell() {
       {/* Desktop rail */}
       <aside className="hidden lg:flex flex-col fixed left-4 top-4 bottom-4 w-60 rounded-[36px] bg-ink text-[#F2F2EE] p-4 gap-0.5 overflow-y-auto" aria-label="Main">
         <div className="flex items-center gap-3 px-2 py-3 mb-2 font-extrabold text-xl">
-          <span className="w-10 h-10 rounded-full bg-lime text-[#1F1F1F] grid place-items-center"><Icon n="check" size={20} sw={2.6} /></span>LifeOS
+          <Logo size={40} check="#F2F2EE" />LifeOS
         </div>
         <button onClick={() => setSearch(true)} className="flex items-center gap-3 h-12 px-4 rounded-full font-bold text-sm text-[#C9C9C2] bg-white/10 mb-2"><Icon n="search" size={18} />Search<kbd className="ml-auto text-xs opacity-70">Ctrl K</kbd></button>
         {NAV_GROUPS.map((g) => (
@@ -68,6 +72,7 @@ export function Shell() {
       <main className="flex-1 min-w-0 lg:ml-[272px] px-4 pt-16 lg:pt-4 pb-32 lg:px-8 lg:pb-10 max-w-[1400px] w-full mx-auto">
         <BackupBanner />
         <Outlet />
+        <TimerChip />
       </main>
 
       {/* Mobile floating nav */}

@@ -45,7 +45,7 @@ export function Projects() {
       <form onSubmit={add} className="rounded-[32px] bg-ink text-[#F2F2EE] p-4 flex items-center gap-2 pl-6">
         <label htmlFor="pn" className="sr-only">New project</label>
         <input id="pn" value={name} onChange={(e) => setName(e.target.value)} placeholder="New project name" autoComplete="off" className="flex-1 bg-transparent outline-none font-semibold placeholder:text-[#A8A8A1] min-w-0 h-12" />
-        <button disabled={!name.trim()} className="h-12 px-5 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
+        <button disabled={!name.trim()} className="h-12 px-5 rounded-full btn-primary font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
       </form>
 
       {/* mobile status tabs */}

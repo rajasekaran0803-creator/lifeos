@@ -87,7 +87,7 @@ export function TaskDrawer() {
           <textarea className="rounded-3xl bg-sf2 p-4 font-semibold min-h-32" value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => save({ notes })} />
         </label>
         <button onClick={() => { const id = task.id; deleteTask(id); open(null); push('Task deleted', () => restoreTask(id)) }}
-          className="h-12 rounded-full bg-danger/15 text-danger font-extrabold mt-auto">Delete task</button>
+          className="h-12 rounded-full btn-danger font-extrabold mt-auto">Delete task</button>
       </aside>
     </div>
   )

@@ -30,7 +30,7 @@ export function Wishes() {
         <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
           <label htmlFor="wn" className="sr-only">Item</label>
           <input id="wn" value={name} onChange={(e) => setName(e.target.value)} placeholder="Add something you want" autoComplete="off" className="flex-1 bg-transparent outline-none font-semibold placeholder:text-[#A8A8A1] min-w-0" />
-          <button disabled={!name.trim()} className="h-11 px-5 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
+          <button disabled={!name.trim()} className="h-11 px-5 rounded-full btn-primary font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
         </div>
         <div className="flex items-center gap-2"><label htmlFor="wp" className="sr-only">Price</label><input id="wp" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d.]/g, ''))} inputMode="decimal" placeholder={`Price in ${cur} (optional)`} className="h-10 w-52 rounded-full bg-white/10 px-4 text-sm font-semibold placeholder:text-[#A8A8A1]" /></div>
       </form>
@@ -44,7 +44,7 @@ export function Wishes() {
               <span className="w-11 h-11 rounded-full bg-[#232323] text-lime grid place-items-center shrink-0"><Icon n="gift" size={18} /></span>
               <button onClick={() => setOpen(isOpen ? null : w.id)} aria-expanded={isOpen} className="flex-1 text-left min-h-11"><div className={cn('font-extrabold text-lg leading-snug', w.status === 'bought' && 'line-through opacity-70')}>{w.name}</div>
                 <div className="text-xs font-bold opacity-75">{w.price ? money(w.price, cur) : 'No price'} · {w.status === 'bought' ? `bought ${w.boughtAt ? friendlyDate(new Date(w.boughtAt).toISOString().slice(0, 10)) : ''}` : w.status === 'saving' ? 'saving for it' : `${w.priority} priority`}{w.neededBy ? ` · needed by ${friendlyDate(w.neededBy)}` : ''}</div></button>
-              <button onClick={() => { deleteWish(w.id); push(`${w.name} deleted`, () => restoreWish(w.id)) }} aria-label={`Delete ${w.name}`} className="w-11 h-11 grid place-items-center rounded-full opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+              <button onClick={() => { deleteWish(w.id); push(`${w.name} deleted`, () => restoreWish(w.id)) }} aria-label={`Delete ${w.name}`} className="w-11 h-11 grid place-items-center rounded-full btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
             </div>
             <div className="pl-14 flex gap-2 flex-wrap">
               {w.status !== 'bought' && <button onClick={() => buy(w)} className="h-11 px-5 rounded-full bg-[#232323] text-[#F2F2EE] font-extrabold text-sm">Mark as bought</button>}

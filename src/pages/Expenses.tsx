@@ -22,7 +22,7 @@ function Row({ e, cur }: { e: Expense; cur: string }) {
         <span className={cn('px-3 py-1 rounded-full text-xs font-extrabold shrink-0', tone(e.category))}>{catLabel(e.category)}</span>
         <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Edit ${e.note || catLabel(e.category)}`} className="flex-1 text-left min-h-11 font-bold truncate">{e.note || <span className="text-mu">No note</span>}</button>
         <span className="font-extrabold whitespace-nowrap">{money(e.amount, cur)}</span>
-        <button onClick={() => { deleteExpense(e.id); push('Expense deleted', () => restoreExpense(e.id)) }} aria-label={`Delete ${e.note || catLabel(e.category)}`} className="w-11 h-11 grid place-items-center rounded-full opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+        <button onClick={() => { deleteExpense(e.id); push('Expense deleted', () => restoreExpense(e.id)) }} aria-label={`Delete ${e.note || catLabel(e.category)}`} className="w-11 h-11 grid place-items-center rounded-full btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
       </div>
       {open && (
         <div className="grid gap-3 sm:grid-cols-2">
@@ -73,7 +73,7 @@ export function Expenses() {
         <div role="radiogroup" aria-label="Category" className="flex gap-2 flex-wrap">{CATS.map((c) => <button type="button" key={c.id} role="radio" aria-checked={cat === c.id} onClick={() => setCat(c.id)} className={cn('h-10 px-4 rounded-full text-xs font-extrabold', cat === c.id ? 'bg-lime text-[#1F1F1F]' : 'bg-white/10')}>{c.label}</button>)}</div>
         <div className="flex items-center gap-2 flex-wrap">
           <label className="flex items-center gap-2 text-sm font-bold">Date<input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="h-11 rounded-full bg-white/10 px-4 font-semibold" /></label>
-          <button className="ml-auto h-12 px-7 rounded-full bg-lav text-[#1F1F1F] font-extrabold flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add expense</button>
+          <button className="ml-auto h-12 px-7 rounded-full btn-primary font-extrabold flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add expense</button>
         </div>
         {err && <p role="alert" className="text-sm font-bold text-amber px-2">{err}</p>}
       </form>
@@ -82,7 +82,7 @@ export function Expenses() {
         <button onClick={() => setMk(shiftMonth(mk, -1))} aria-label="Previous month" className={nb}><span className="rotate-180"><Icon n="arrow" size={18} /></span></button>
         <h2 className="flex-1 text-center text-xl font-extrabold" aria-live="polite">{monthLabel(mk)}</h2>
         <button onClick={() => setMk(shiftMonth(mk, 1))} aria-label="Next month" className={nb}><Icon n="arrow" size={18} /></button>
-        <button onClick={() => setMk(monthKey(today))} className="h-11 px-4 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm">This month</button>
+        <button onClick={() => setMk(monthKey(today))} className="h-11 px-4 rounded-full btn-primary font-extrabold text-sm">This month</button>
       </div>
 
       <section aria-label="Summary" className="grid grid-cols-2 gap-3">

@@ -30,7 +30,7 @@ export function Goals() {
         <select id="ga" value={area} onChange={(e) => setArea(e.target.value)} className="h-12 rounded-full bg-white/10 px-4 font-semibold">{AREAS.map((a) => <option key={a} className="text-black">{a}</option>)}</select>
         <label className="sr-only" htmlFor="gd">Due date</label>
         <input id="gd" type="date" value={due} onChange={(e) => setDue(e.target.value)} className="h-12 rounded-full bg-white/10 px-4 font-semibold" />
-        <button disabled={!title.trim()} className="h-12 px-6 rounded-full bg-lime text-[#1F1F1F] font-extrabold disabled:opacity-40 flex items-center gap-1.5 justify-center"><Icon n="plus" size={16} sw={2.6} />Add</button>
+        <button disabled={!title.trim()} className="h-12 px-6 rounded-full btn-primary font-extrabold disabled:opacity-40 flex items-center gap-1.5 justify-center"><Icon n="plus" size={16} sw={2.6} />Add</button>
       </form>
       {!goals.length && <p className="text-mu font-semibold">No goals yet. Add one above, then break it into milestones.</p>}
       <div className="grid gap-4 lg:grid-cols-2 items-start">

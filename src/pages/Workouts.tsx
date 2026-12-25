@@ -6,6 +6,7 @@ import { KINDS, SUGGESTIONS, inWeekCount, kindLabel, personalBests, setText, tot
 import { friendlyDate, todayISO } from '../lib/date'
 import { weekStart } from '../lib/period'
 import { useToast } from '../store/toast'
+import { useTimer } from '../store/timer'
 import { Icon } from '../components/Icon'
 import { cn } from '../lib/cn'
 
@@ -27,7 +28,7 @@ function ExerciseEditor({ e, onChange, onRemove }: { e: ExerciseEntry; onChange:
         <h4 className="flex-1 font-extrabold text-lg">{e.name}</h4>
         <label className="sr-only" htmlFor={`m-${e.id}`}>Measured by</label>
         <select id={`m-${e.id}`} value={e.mode} onChange={(ev) => onChange({ ...e, mode: ev.target.value as ExMode })} className="h-11 rounded-full bg-sf px-3 text-sm font-bold">{MODES.map(([m, l]) => <option key={m} value={m}>{l}</option>)}</select>
-        <button onClick={onRemove} aria-label={`Remove ${e.name}`} className="w-11 h-11 rounded-full grid place-items-center opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+        <button onClick={onRemove} aria-label={`Remove ${e.name}`} className="w-11 h-11 rounded-full grid place-items-center btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
       </div>
       <div className="flex flex-col gap-2">
         {e.sets.map((s, i) => (
@@ -50,7 +51,7 @@ function AddExercise({ onAdd }: { onAdd: (name: string, mode: ExMode) => void })
     <form onSubmit={(e) => { e.preventDefault(); if (n.trim()) { onAdd(n, m); setN('') } }} className="flex gap-2 flex-wrap">
       <label className="flex-1 min-w-48"><span className="sr-only">Exercise name</span><input list="ex-list" value={n} onChange={(e) => { setN(e.target.value); const g = modeFor(e.target.value); if (g) setM(g) }} placeholder="Add an exercise (push-ups, plank…)" autoComplete="off" className={field} /></label>
       <label><span className="sr-only">Measured by</span><select value={m} onChange={(e) => setM(e.target.value as ExMode)} className="h-12 rounded-full bg-sf2 px-4 font-bold">{MODES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
-      <button disabled={!n.trim()} className="h-12 px-6 rounded-full bg-lime text-[#1F1F1F] font-extrabold disabled:opacity-40">Add</button>
+      <button disabled={!n.trim()} className="h-12 px-6 rounded-full btn-primary font-extrabold disabled:opacity-40">Add</button>
     </form>
   )
 }
@@ -64,7 +65,8 @@ function SessionCard({ w, open, onToggle }: { w: Workout; open: boolean; onToggl
         <span className="w-11 h-11 rounded-full bg-[#232323] text-lime grid place-items-center shrink-0"><Icon n="dumbbell" size={20} /></span>
         <button onClick={onToggle} aria-expanded={open} className="flex-1 text-left min-h-11"><div className="font-extrabold text-lg leading-snug">{w.title || kindLabel(w.kind)}</div>
           <div className="text-xs font-bold opacity-75">{friendlyDate(w.date)} · {kindLabel(w.kind)} · {w.exercises.length} exercise{w.exercises.length === 1 ? '' : 's'} · {totalSets(w)} sets{totalReps(w) ? ` · ${totalReps(w)} reps` : ''}{w.durationMin ? ` · ${w.durationMin} min` : ''}</div></button>
-        <button onClick={() => { deleteWorkout(w.id); push('Workout deleted', () => restoreWorkout(w.id)) }} aria-label={`Delete ${w.title || kindLabel(w.kind)}`} className="w-11 h-11 grid place-items-center rounded-full opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+        <button onClick={() => useTimer.getState().start({ mode: 'rest', ms: 90000, label: w.title || kindLabel(w.kind) })} aria-label="Start 90 second rest timer" className="h-11 px-4 rounded-full btn-secondary font-extrabold text-sm flex items-center gap-1.5 shrink-0"><Icon n="timer" size={16} />Rest</button>
+        <button onClick={() => { deleteWorkout(w.id); push('Workout deleted', () => restoreWorkout(w.id)) }} aria-label={`Delete ${w.title || kindLabel(w.kind)}`} className="w-11 h-11 grid place-items-center rounded-full btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
       </div>
       {!open && w.exercises.length > 0 && <p className="pl-14 text-sm font-bold opacity-80">{w.exercises.map((e) => `${e.name} ${e.sets.filter((s) => (e.mode === 'time' ? s.seconds : s.reps)).map((s) => setText(e.mode, s)).join(', ')}`.trim()).join(' · ')}</p>}
       {open && (
@@ -90,7 +92,7 @@ function PlanCard({ p }: { p: WorkoutPlan }) {
       <div className="flex items-start gap-3">
         <span className={cn('w-11 h-11 rounded-full grid place-items-center shrink-0', TONE[p.kind])}><Icon n="dumbbell" size={18} /></span>
         <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex-1 text-left min-h-11"><div className="font-extrabold text-lg">{p.name}</div><div className="text-xs font-bold text-mu">{kindLabel(p.kind)} · {p.exercises.map((e) => `${e.name} ×${e.sets}`).join(', ') || 'No exercises yet'}</div></button>
-        <button onClick={() => { deletePlan(p.id); push(`${p.name} deleted`, () => restorePlan(p.id)) }} aria-label={`Delete ${p.name}`} className="w-11 h-11 grid place-items-center rounded-full opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+        <button onClick={() => { deletePlan(p.id); push(`${p.name} deleted`, () => restorePlan(p.id)) }} aria-label={`Delete ${p.name}`} className="w-11 h-11 grid place-items-center rounded-full btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
       </div>
       <div className="pl-14"><button disabled={!p.exercises.length} onClick={async () => { await startFromPlan(p); setStarted(true) }} className="h-11 px-5 rounded-full bg-[#232323] text-[#F2F2EE] font-extrabold text-sm disabled:opacity-40">Start this workout</button>
         {started && <span className="ml-3 text-sm font-bold" aria-live="polite">Added to your log.</span>}</div>
@@ -123,7 +125,7 @@ export function Workouts() {
       <section aria-label="Start a workout" className="rounded-[32px] bg-ink text-[#F2F2EE] p-4 flex flex-col gap-3">
         <p className="font-extrabold px-2">Start a workout</p>
         <div role="radiogroup" aria-label="Workout type" className="flex gap-2 flex-wrap">{KINDS.map(([k, l]) => <button key={k} role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={cn('h-11 px-4 rounded-full text-sm font-extrabold', kind === k ? 'bg-lime text-[#1F1F1F]' : 'bg-white/10')}>{l}</button>)}</div>
-        <button onClick={start} className="self-start h-12 px-6 rounded-full bg-lav text-[#1F1F1F] font-extrabold flex items-center gap-2"><Icon n="plus" size={16} sw={2.6} />New {kindLabel(kind).toLowerCase()} session</button>
+        <button onClick={start} className="self-start h-12 px-6 rounded-full btn-primary font-extrabold flex items-center gap-2"><Icon n="plus" size={16} sw={2.6} />New {kindLabel(kind).toLowerCase()} session</button>
       </section>
       <div role="tablist" aria-label="Workouts" className="flex gap-2">
         {([['log', 'Log'], ['plans', 'Plans'], ['progress', 'Progress']] as const).map(([id, l]) => <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cn('h-11 px-5 rounded-full font-bold text-sm', tab === id ? 'bg-lime text-[#1F1F1F]' : 'bg-sf')}>{l}</button>)}
@@ -149,7 +151,7 @@ export function Workouts() {
         <ul className="flex flex-col gap-3">
           {prs.map((p) => (
             <li key={p.name} className="rounded-[28px] bg-sf p-4 flex items-center gap-4">
-              <span className="w-12 h-12 rounded-full bg-lime text-[#1F1F1F] grid place-items-center shrink-0"><Icon n="star" size={20} /></span>
+              <span className="w-12 h-12 rounded-full btn-primary grid place-items-center shrink-0"><Icon n="star" size={20} /></span>
               <div className="flex-1 min-w-0"><div className="font-extrabold">{p.name}</div><div className="text-xs font-bold text-mu">{p.sessions} session{p.sessions === 1 ? '' : 's'} · last {friendlyDate(p.last)} · best on {friendlyDate(p.date)}</div></div>
               <div className="text-right"><div className="text-2xl font-extrabold">{p.best}<span className="text-sm">{unitOf(p.mode)}</span></div>{p.reps ? <div className="text-xs font-bold text-mu">for {p.reps} reps</div> : null}</div>
             </li>))}

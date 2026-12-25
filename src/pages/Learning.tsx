@@ -28,7 +28,7 @@ export function Learning() {
         <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
           <label htmlFor="ln" className="sr-only">What do you want to learn?</label>
           <input id="ln" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Add a course, certification or skill" autoComplete="off" className="flex-1 bg-transparent outline-none font-semibold placeholder:text-[#A8A8A1] min-w-0" />
-          <button disabled={!title.trim()} className="h-11 px-5 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
+          <button disabled={!title.trim()} className="h-11 px-5 rounded-full btn-primary font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
         </div>
         <div role="radiogroup" aria-label="Type" className="flex gap-2 flex-wrap">{TYPES.map((t) => <button type="button" key={t.id} role="radio" aria-checked={type === t.id} onClick={() => setType(t.id)} className={cn('h-10 px-4 rounded-full text-xs font-extrabold', type === t.id ? 'bg-lav text-[#1F1F1F]' : 'bg-white/10')}>{t.label}</button>)}</div>
       </form>
@@ -42,7 +42,7 @@ export function Learning() {
               <span className="w-11 h-11 rounded-full bg-[#232323] text-lime grid place-items-center shrink-0"><Icon n="learn" size={18} /></span>
               <button onClick={() => setOpen(isOpen ? null : i.id)} aria-expanded={isOpen} className="flex-1 text-left min-h-11"><div className="font-extrabold text-lg leading-snug">{i.title}</div>
                 <div className="text-xs font-bold opacity-75 capitalize">{i.type}{i.provider ? ` · ${i.provider}` : ''}{i.targetDate ? ` · target ${friendlyDate(i.targetDate)}` : ''}{i.examDate ? ` · exam ${friendlyDate(i.examDate)}` : ''}{i.earned ? ' · certificate earned' : ''}</div></button>
-              <button onClick={() => { deleteLearn(i.id); push(`${i.title} deleted`, () => restoreLearn(i.id)) }} aria-label={`Delete ${i.title}`} className="w-11 h-11 grid place-items-center rounded-full opacity-60 hover:opacity-100"><Icon n="trash" size={16} /></button>
+              <button onClick={() => { deleteLearn(i.id); push(`${i.title} deleted`, () => restoreLearn(i.id)) }} aria-label={`Delete ${i.title}`} className="w-11 h-11 grid place-items-center rounded-full btn-icon text-[#B91C1C] dark:text-[#FCA5A5]"><Icon n="trash" size={16} /></button>
             </div>
             {(i.status !== 'want' || i.total) && <div className="pl-14"><div className="flex justify-between text-xs font-extrabold mb-1"><span>{i.total ? `${i.done ?? 0} of ${i.total} ${unit}` : 'Set a total below to track progress'}</span><span>{pct}%</span></div>
               <div className="hat h-3.5 rounded-full bg-black/10 p-[3px]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${i.title} progress`}><div className="h-2 rounded-full bg-[#232323]" style={{ width: `${pct}%` }} /></div></div>}

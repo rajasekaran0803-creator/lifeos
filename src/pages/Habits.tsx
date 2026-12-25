@@ -54,7 +54,7 @@ export function Habits() {
         <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
           <label htmlFor="hn" className="sr-only">New habit</label>
           <input id="hn" value={name} onChange={(e) => setName(e.target.value)} placeholder="New habit, e.g. Read 20 pages" className="flex-1 bg-transparent outline-none font-semibold placeholder:text-[#A8A8A1] min-w-0" autoComplete="off" />
-          <button disabled={!name.trim() || !days.length} className="h-11 px-5 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
+          <button disabled={!name.trim() || !days.length} className="h-11 px-5 rounded-full btn-primary font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />Add</button>
         </div>
         <div role="group" aria-label="Repeat on" className="flex gap-1.5 items-center flex-wrap">
           <span className="text-xs font-bold text-[#C9C9C2] mr-1">Repeat on</span>

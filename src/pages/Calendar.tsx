@@ -125,9 +125,9 @@ export function Calendar() {
         <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight mr-auto">{title}</h1>
         <div role="radiogroup" aria-label="Calendar view" className="flex gap-1 bg-sf rounded-full p-1">{(['day', 'week'] as const).map((v) => <button key={v} role="radio" aria-checked={view === v} onClick={() => setView(v)} className={cn('h-10 px-4 rounded-full text-sm font-extrabold capitalize', view === v ? 'bg-[#232323] text-[#F2F2EE]' : '')}>{v}</button>)}</div>
         <button onClick={() => setAnchor(addDays(anchor, -step))} aria-label={`Previous ${view}`} className="w-11 h-11 rounded-full bg-sf grid place-items-center rotate-180"><Icon n="arrow" /></button>
-        <button onClick={() => setAnchor(new Date())} className="h-11 px-5 rounded-full bg-ink text-[#F2F2EE] font-extrabold text-sm">Today</button>
+        <button onClick={() => setAnchor(new Date())} className="h-11 px-5 rounded-full btn-secondary font-extrabold text-sm">Today</button>
         <button onClick={() => setAnchor(addDays(anchor, step))} aria-label={`Next ${view}`} className="w-11 h-11 rounded-full bg-sf grid place-items-center"><Icon n="arrow" /></button>
-        <button onClick={newNow} className="h-11 px-5 rounded-full bg-lime text-[#1F1F1F] font-extrabold text-sm flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />New task</button>
+        <button onClick={newNow} className="h-11 px-5 rounded-full btn-primary font-extrabold text-sm flex items-center gap-1.5"><Icon n="plus" size={16} sw={2.6} />New task</button>
       </div>
       <p className="hidden lg:block text-xs font-semibold text-mu -mt-2">Double-click a time slot to add a task. Drag across empty space to pick a time range. Drag a task to move it, or pull its bottom edge to change the length.</p>
       {nConf > 0 && <p className="rounded-full bg-amber text-[#1F1F1F] font-bold text-sm px-5 py-3" role="alert">{nConf} {nConf === 1 ? 'day has' : 'days have'} overlapping blocks. Drag one to a free slot or open it to change its time.</p>}
