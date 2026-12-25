@@ -121,7 +121,7 @@ export function Workouts() {
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
       <Suggest />
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Workouts</h1><p className="text-mu font-semibold text-sm">{ws.length ? `${wk} this week · ${ws.length} total` : 'Log gym, calisthenics, cardio and more'}</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Workouts</h1><p className="text-mu font-semibold text-sm">{ws.length ? `${wk} this week · ${ws.length} total` : 'Log gym, calisthenics, cardio and more'}</p></header>
       <section aria-label="Start a workout" className="rounded-[32px] bg-ink text-[#F2F2EE] p-4 flex flex-col gap-3">
         <p className="font-extrabold px-2">Start a workout</p>
         <div role="radiogroup" aria-label="Workout type" className="flex gap-2 flex-wrap">{KINDS.map(([k, l]) => <button key={k} role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={cn('h-11 px-4 rounded-full text-sm font-extrabold', kind === k ? 'bg-lime text-[#1F1F1F]' : 'bg-white/10')}>{l}</button>)}</div>

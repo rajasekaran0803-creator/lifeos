@@ -22,7 +22,7 @@ export function Goals() {
   const sorted = [...goals].sort((a, b) => (a.dueDate ?? '9').localeCompare(b.dueDate ?? '9'))
   return (
     <div className="flex flex-col gap-5">
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Goals</h1><p className="text-mu font-semibold text-sm">{goals.length} goals · progress comes from milestones, or from a number you update</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Goals</h1><p className="text-mu font-semibold text-sm">{goals.length} goals · progress comes from milestones, or from a number you update</p></header>
       <form onSubmit={add} className="rounded-[32px] bg-ink text-[#F2F2EE] p-4 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] items-center">
         <label className="sr-only" htmlFor="gt">Goal title</label>
         <input id="gt" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="New goal, e.g. Run a half marathon" className="h-12 rounded-full bg-white/10 px-5 font-semibold placeholder:text-[#A8A8A1] min-w-0" />

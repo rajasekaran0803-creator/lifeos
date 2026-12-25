@@ -122,7 +122,7 @@ export function Calendar() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2 flex-wrap">
-        <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight mr-auto">{title}</h1>
+        <h1 className="text-3xl lg:text-3xl sm:text-4xl font-extrabold tracking-tight mr-auto">{title}</h1>
         <div role="radiogroup" aria-label="Calendar view" className="flex gap-1 bg-sf rounded-full p-1">{(['day', 'week'] as const).map((v) => <button key={v} role="radio" aria-checked={view === v} onClick={() => setView(v)} className={cn('h-10 px-4 rounded-full text-sm font-extrabold capitalize', view === v ? 'bg-[#232323] text-[#F2F2EE]' : '')}>{v}</button>)}</div>
         <button onClick={() => setAnchor(addDays(anchor, -step))} aria-label={`Previous ${view}`} className="w-11 h-11 rounded-full bg-sf grid place-items-center rotate-180"><Icon n="arrow" /></button>
         <button onClick={() => setAnchor(new Date())} className="h-11 px-5 rounded-full btn-secondary font-extrabold text-sm">Today</button>

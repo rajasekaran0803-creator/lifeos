@@ -26,7 +26,7 @@ export function Tasks() {
   const by = (s: Status) => tasks.filter((t) => t.status === s).sort((a, b) => (a.dueDate ?? '9').localeCompare(b.dueDate ?? '9'))
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-4xl font-extrabold tracking-tight">Tasks</h1>
+      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Tasks</h1>
       <div role="tablist" aria-label="Task view" className="flex gap-2">
         {VIEWS.map(([id, label]) => <button key={id} role="tab" aria-selected={view === id} onClick={() => setView(id)} className={cn('h-11 px-5 rounded-full font-bold text-sm', view === id ? 'bg-lime text-[#1F1F1F]' : 'bg-sf')}>{label}</button>)}
       </div>

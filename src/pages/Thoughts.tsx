@@ -41,7 +41,7 @@ export function Thoughts() {
 
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Thoughts</h1><p className="text-mu font-semibold text-sm">Listen to your thoughts every hour</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Thoughts</h1><p className="text-mu font-semibold text-sm">Listen to your thoughts every hour</p></header>
 
       <section aria-label="Check in" className={card}>
         <div className="flex items-center justify-between gap-2 flex-wrap">

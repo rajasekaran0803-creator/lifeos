@@ -46,7 +46,7 @@ export function Habits() {
   return (
     <div className="flex flex-col gap-5">
       <header>
-        <h1 className="text-4xl font-extrabold tracking-tight">Habits</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Habits</h1>
         <p className="text-mu font-semibold text-sm">{dueToday.length ? `${doneToday} of ${dueToday.length} done today` : 'No habits scheduled today'}</p>
       </header>
 

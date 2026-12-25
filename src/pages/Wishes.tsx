@@ -25,7 +25,7 @@ export function Wishes() {
   const buy = (w: Wish) => updateWish(w.id, { status: 'bought', boughtAt: Date.now() })
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Wish list</h1><p className="text-mu font-semibold text-sm">{items.length ? `${wanted.length} to buy · ${money(total, cur)} still wanted` : 'Things you want to buy'}</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Wish list</h1><p className="text-mu font-semibold text-sm">{items.length ? `${wanted.length} to buy · ${money(total, cur)} still wanted` : 'Things you want to buy'}</p></header>
       <form onSubmit={add} className="rounded-[32px] bg-ink text-[#F2F2EE] p-4 flex flex-col gap-3">
         <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
           <label htmlFor="wn" className="sr-only">Item</label>

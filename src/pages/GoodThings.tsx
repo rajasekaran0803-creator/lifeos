@@ -31,7 +31,7 @@ export function GoodThings() {
   const mem = memory ? items.find((i) => i.id === memory) : undefined
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Good things</h1><p className="text-mu font-semibold text-sm">Good things are always happening to me</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Good things</h1><p className="text-mu font-semibold text-sm">Good things are always happening to me</p></header>
       <section aria-label="Summary" className="grid grid-cols-3 gap-3">
         {[['Today', String(items.filter((i) => i.date === today).length)], ['Day streak', String(streak)], ['This month', String(thisMonth)]].map(([l, v]) => <div key={l} className="rounded-[28px] bg-lime text-[#1F1F1F] p-4"><p className="text-xs font-extrabold">{l}</p><p className="text-3xl font-extrabold">{v}</p></div>)}
       </section>

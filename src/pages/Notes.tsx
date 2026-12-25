@@ -37,7 +37,7 @@ export function Notes() {
 
   return (
     <div className="flex flex-col gap-4">
-      <header className="flex items-center gap-3 flex-wrap"><h1 className="text-4xl font-extrabold tracking-tight mr-auto">Notes</h1>
+      <header className="flex items-center gap-3 flex-wrap"><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mr-auto">Notes</h1>
         <button onClick={newNote} className="h-12 px-5 rounded-full bg-[#232323] text-[#F2F2EE] font-extrabold text-sm flex items-center gap-2"><Icon n="plus" size={16} sw={2.6} />New note</button></header>
       <div className="grid gap-4 lg:grid-cols-[200px_280px_minmax(0,1fr)] items-start">
         <section aria-label="Folders and tags" className={cn('rounded-[32px] bg-sf p-3 flex lg:flex-col gap-2 overflow-x-auto', cur && 'hidden lg:flex')}>

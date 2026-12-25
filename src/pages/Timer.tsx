@@ -27,7 +27,7 @@ export function Timer() {
   const [tab, setTab] = useState<Tab>('alarms')
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Timer &amp; alarms</h1><p className="text-mu font-semibold text-sm">Alarms, focus rounds, timers and workout rest</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Timer &amp; alarms</h1><p className="text-mu font-semibold text-sm">Alarms, focus rounds, timers and workout rest</p></header>
       <div role="tablist" className="flex gap-2 flex-wrap">
         {TABS.map(([id, l]) => <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cn('h-11 px-5 rounded-full font-bold text-sm', tab === id ? 'bg-lime text-[#1F1F1F]' : 'bg-sf')}>{l}</button>)}
       </div>

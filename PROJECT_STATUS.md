@@ -86,3 +86,4 @@ npm install · npm run dev · npm test · npm run build
 - Logo C (ring + check) in sidebar, login page, favicon, PWA icons (192, 512, maskable, Apple touch icon).
 - Login page: sign in, create account, forgot password (emailed link + "choose a new password" screen), show/hide password, "Use without an account" (remembered on the device). Shown on first open and after sign out; signed-in users go straight to the app. Only active when the Supabase variables are set.
 - Password reset needs Supabase -> Authentication -> URL Configuration: Site URL and Redirect URL = https://rajasekaran0803-creator.github.io/lifeos/
+- Mobile layout pass: docked labelled bottom bar, safe-area padding, 16px inputs (no iOS zoom), smaller titles/radii on phones, no horizontal overflow at 360/390 px.

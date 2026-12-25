@@ -68,22 +68,23 @@ export function Shell() {
         </div>
       </aside>
 
-      <button onClick={() => setSearch(true)} aria-label="Search" className="lg:hidden fixed top-4 right-4 z-20 w-11 h-11 rounded-full bg-ink text-[#F2F2EE] grid place-items-center"><Icon n="search" size={18} /></button>
-      <main className="flex-1 min-w-0 lg:ml-[272px] px-4 pt-16 lg:pt-4 pb-32 lg:px-8 lg:pb-10 max-w-[1400px] w-full mx-auto">
+      <button onClick={() => setSearch(true)} aria-label="Search" className="lg:hidden fixed top-[max(1rem,env(safe-area-inset-top))] right-4 z-20 w-11 h-11 rounded-full bg-ink text-[#F2F2EE] grid place-items-center"><Icon n="search" size={18} /></button>
+      <main className="flex-1 min-w-0 lg:ml-[272px] px-5 pt-[max(4rem,calc(env(safe-area-inset-top)+3.5rem))] lg:pt-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:px-8 lg:pb-10 max-w-[1400px] w-full mx-auto">
         <BackupBanner />
         <Outlet />
         <TimerChip />
       </main>
 
-      {/* Mobile floating nav */}
-      <nav className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 bg-ink rounded-full p-2 flex gap-1 shadow-xl z-20" aria-label="Main">
-        {NAV.filter((i) => i.m).map((i) => (
-          <NavLink key={i.to} to={i.to} end={i.end} aria-label={i.label}
-            className={({ isActive }) => cn('w-14 h-14 rounded-full grid place-items-center', isActive ? 'bg-white text-[#1F1F1F]' : 'text-[#F2F2EE]')}>
-            <Icon n={i.icon} size={22} />
+      {/* Mobile bottom bar: docked, labelled, clear of the home indicator */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-ink text-[#F2F2EE] border-t border-white/10 grid grid-cols-5 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]" aria-label="Main">
+        {[...NAV.filter((i) => i.m).map((i) => ({ to: i.to, end: i.end, label: i.label === 'Dashboard' ? 'Home' : i.label, icon: i.icon })), { to: '/more', end: false, label: 'More', icon: 'more' }].map((i) => (
+          <NavLink key={i.to} to={i.to} end={i.end} className="flex flex-col items-center gap-0.5 min-h-14 justify-center">
+            {({ isActive }) => (<>
+              <span className={cn('w-14 h-8 rounded-full grid place-items-center', isActive ? 'bg-lime text-[#1F1F1F]' : '')}><Icon n={i.icon} size={22} sw={i.icon === 'more' ? 3 : undefined} /></span>
+              <span className={cn('text-[11px] font-bold leading-none', isActive ? 'text-white' : 'text-[#C9C9C2]')}>{i.label}</span>
+            </>)}
           </NavLink>
         ))}
-        <NavLink to="/more" aria-label="More" className={({ isActive }) => cn('w-14 h-14 rounded-full grid place-items-center', isActive ? 'bg-white text-[#1F1F1F]' : 'text-[#F2F2EE]')}><Icon n="more" size={22} sw={3} /></NavLink>
       </nav>
     </div>
   )

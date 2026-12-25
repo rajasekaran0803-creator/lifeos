@@ -50,7 +50,7 @@ export function Settings() {
   const btn = 'h-12 px-5 rounded-full font-extrabold text-sm'
   return (
     <div className="flex flex-col gap-5 max-w-2xl">
-      <h1 className="text-4xl font-extrabold tracking-tight">Settings</h1>
+      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Settings</h1>
       <section className={card} aria-label="Appearance">
         <h2 className="text-xl font-extrabold">Appearance</h2>
         <div role="radiogroup" aria-label="Theme" className="flex gap-2 flex-wrap">

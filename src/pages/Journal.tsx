@@ -45,10 +45,10 @@ export function Journal() {
 
   return (
     <div className="flex flex-col gap-5">
-      <header className="flex items-end gap-3 flex-wrap"><div className="mr-auto"><h1 className="text-4xl font-extrabold tracking-tight">Journal</h1>
+      <header className="flex items-end gap-3 flex-wrap"><div className="mr-auto"><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Journal</h1>
         <p className="text-mu font-semibold text-sm">{streak ? `${streak} day${streak > 1 ? 's' : ''} in a row` : 'Write a few lines to start a streak'}</p></div>
         <label className="text-sm font-bold flex flex-col gap-1">Date<input type="date" max={todayISO()} value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="h-11 rounded-full bg-sf px-4 font-semibold" /></label></header>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-start">
         <section aria-label="Entry" className="rounded-[32px] bg-sf p-6 flex flex-col gap-4">
           <div><h2 className="text-xl font-extrabold">{longDate(date)}</h2><p className="text-sm text-mu font-semibold">{PROMPTS[new Date(date + 'T00:00:00').getDay()]}</p></div>
           {live && <>

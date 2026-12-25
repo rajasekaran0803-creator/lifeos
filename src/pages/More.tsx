@@ -6,7 +6,7 @@ const SUB: Record<string, string> = { '/review': 'Look back at your week', '/goa
 export function More() {
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-4xl font-extrabold tracking-tight">More</h1>
+      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">More</h1>
       {NAV_GROUPS.map((g) => { const items = g.items.filter((i) => !i.m); return items.length ? (
         <section key={g.title} aria-label={g.title} className="flex flex-col gap-3">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-mu px-1">{g.title}</h2>

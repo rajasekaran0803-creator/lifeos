@@ -37,7 +37,7 @@ export function Projects() {
 
   return (
     <div className="flex flex-col gap-5">
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Projects</h1><p className="text-mu font-semibold text-sm">Progress comes from the tasks linked to each project</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Projects</h1><p className="text-mu font-semibold text-sm">Progress comes from the tasks linked to each project</p></header>
       {projects.some((p) => projectValue(p)) && (() => { const e = earnings(projects, todayISO().slice(0, 7)); return (
         <section aria-label="Earnings" className="grid grid-cols-3 gap-3">
           {[['Paid this month', e.paid, 'bg-lime text-[#1F1F1F]'], ['Waiting for payment', e.outstanding, 'bg-lav text-[#1F1F1F]'], ['Not invoiced', e.notInvoiced, 'bg-sf']].map(([l, v, c]) => <div key={l as string} className={`rounded-[28px] p-4 ${c}`}><p className="text-xs font-extrabold">{l}</p><p className="text-xl lg:text-2xl font-extrabold">{money(v as number, cur$)}</p></div>)}
@@ -49,7 +49,7 @@ export function Projects() {
       </form>
 
       {/* mobile status tabs */}
-      <div role="tablist" aria-label="Status" className="lg:hidden flex gap-2">
+      <div role="tablist" aria-label="Status" className="lg:hidden flex gap-2 flex-wrap">
         {COLS.map((c) => <button key={c.id} role="tab" aria-selected={tab === c.id} onClick={() => setTab(c.id)} className={cn('h-11 px-4 rounded-full font-bold text-sm flex items-center gap-2', tab === c.id ? 'bg-lime text-[#1F1F1F]' : 'bg-sf')}>{c.label}<span className="min-w-6 h-6 px-1.5 rounded-full bg-black/10 grid place-items-center text-xs">{projects.filter((p) => p.status === c.id).length}</span></button>)}
       </div>
       <div className="lg:hidden flex flex-col gap-3">{projects.filter((p) => p.status === tab).map((p) => <Card key={p.id} p={p} />)}{!projects.filter((p) => p.status === tab).length && <p className="text-mu font-semibold">Nothing here yet.</p>}</div>

@@ -33,11 +33,11 @@ export function Review() {
     const body = `# Week ${fmt(days[0])} – ${fmt(days[6])}\n\n- Tasks: ${r.done} of ${r.planned} done\n- Habits: ${r.habitDone} of ${r.habitScheduled} check-ins\n- Workouts: ${r.workouts}${r.spent ? `\n- Spent: ${money(r.spent, cur)}` : ''}\n- Journal days: ${r.journalDays}${r.checkIns ? `\n- Thought check-ins: ${r.checkIns} (${r.positivePct}% positive)` : ''}${r.avgMood ? `\n- Average mood: ${r.avgMood}/5` : ''}\n\n## Good things\n${r.good.length ? r.good.map((g) => `- ${g.text}`).join('\n') : '- (none recorded)'}\n\n## Still open\n${unfinished.length ? unfinished.map((t) => `- [ ] ${t.title}`).join('\n') : '- All done'}\n`
     await createNote({ title: `Weekly review ${fmt(days[0])}`, body, folder: 'Reviews' }); nav('/notes')
   }
-  const Stat = ({ l, v, s, c }: { l: string; v: string; s: string; c: string }) => <div className={`rounded-[28px] p-5 ${c}`}><p className="text-sm font-extrabold">{l}</p><p className="text-4xl font-extrabold tracking-tight">{v}</p><p className="text-xs font-semibold opacity-80">{s}</p></div>
+  const Stat = ({ l, v, s, c }: { l: string; v: string; s: string; c: string }) => <div className={`rounded-[28px] p-5 ${c}`}><p className="text-sm font-extrabold">{l}</p><p className="text-3xl sm:text-4xl font-extrabold tracking-tight">{v}</p><p className="text-xs font-semibold opacity-80">{s}</p></div>
   const b = 'w-11 h-11 rounded-full bg-sf grid place-items-center'
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Weekly review</h1><p className="text-mu font-semibold text-sm">Look back, then plan the next week</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Weekly review</h1><p className="text-mu font-semibold text-sm">Look back, then plan the next week</p></header>
       <div className="flex items-center gap-2">
         <button onClick={() => shift(-1)} aria-label="Previous week" className={b}><span className="rotate-180"><Icon n="arrow" size={18} /></span></button>
         <h2 className="flex-1 text-center text-xl font-extrabold" aria-live="polite">{fmt(days[0])} – {fmt(days[6])}</h2>

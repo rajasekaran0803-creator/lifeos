@@ -37,10 +37,10 @@ export function Dashboard() {
   const h = new Date().getHours()
   const greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <header>
         <p className="text-mu font-semibold text-sm">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-        <h1 className="text-4xl font-extrabold tracking-tight">{greet}{name.trim() ? `, ${name.trim()}` : ''}</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">{greet}{name.trim() ? `, ${name.trim()}` : ''}</h1>
       </header>
       <section aria-label="Progress" className="rounded-[32px] bg-lime text-[#1F1F1F] p-6">
         <p className="font-extrabold">Daily progress</p>

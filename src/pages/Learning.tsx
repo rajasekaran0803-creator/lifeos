@@ -23,7 +23,7 @@ export function Learning() {
 
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
-      <header><h1 className="text-4xl font-extrabold tracking-tight">Learning</h1><p className="text-mu font-semibold text-sm">{items.length ? `${items.filter((i) => i.status === 'learning').length} in progress · ${items.filter((i) => i.status === 'done').length} finished · ${certs} certificate${certs === 1 ? '' : 's'} earned` : 'Courses, certifications and new things to learn'}</p></header>
+      <header><h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Learning</h1><p className="text-mu font-semibold text-sm">{items.length ? `${items.filter((i) => i.status === 'learning').length} in progress · ${items.filter((i) => i.status === 'done').length} finished · ${certs} certificate${certs === 1 ? '' : 's'} earned` : 'Courses, certifications and new things to learn'}</p></header>
       <form onSubmit={add} className="rounded-[32px] bg-ink text-[#F2F2EE] p-4 flex flex-col gap-3">
         <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
           <label htmlFor="ln" className="sr-only">What do you want to learn?</label>
