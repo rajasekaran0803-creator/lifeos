@@ -55,3 +55,11 @@ describe('syncOnce', () => {
     expect((await db.tasks.get(t.id))!.dirty).toBe(1)
   })
 })
+
+import { describeError } from './supabase'
+describe('describeError', () => {
+  it('turns Supabase error objects into readable text', () => {
+    expect(describeError({ message: 'permission denied', code: '42501', hint: 'Check RLS' })).toBe('permission denied Hint: Check RLS (42501)')
+    expect(describeError({})).toBe('Unknown error')
+  })
+})

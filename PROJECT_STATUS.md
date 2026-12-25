@@ -35,6 +35,12 @@ Phase 3b — Lists (done)
 - Movies: movies and series, optional year, To watch / Watched tabs, 1-5 star rating, notes, "Pick one for me"
 - Both sync, export and appear in Ctrl+K search; the apps start empty (no sample data); 23 tests passing
 
+Expenses (done)
+- Add an expense in a few taps (amount, note, category, date); month view with total, daily average, monthly budget with "left per day", category breakdown, daily totals, edit and delete with undo, CSV export; included in the weekly review, search, sync and backups
+
+Calendar upgrade (done)
+- Teams-style: double-click a slot to add a task (card with title, date, start/end, priority), drag across empty space to pick a range, drag a task to move it, pull its bottom edge to resize, red "now" line, full 24 hours, Day and Week views (Day is the default on phones, with a New task button)
+
 Phase 6 — Workouts (done)
 - Session log with types Calisthenics, Strength, Cardio, Mobility, Other; each exercise is measured as bodyweight reps, reps + weight, or time (holds like plank, L-sit, handstand)
 - Reusable plans ("Push day", "Skills practice") you can start with one tap; Progress tab with personal bests per exercise; counted in the weekly review and Ctrl+K search

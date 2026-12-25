@@ -25,6 +25,7 @@ export const NAV_GROUPS = [
     { to: '/good', label: 'Good things', icon: 'spark', m: false },
     { to: '/movies', label: 'Movies', icon: 'film', m: false },
     { to: '/grocery', label: 'Grocery', icon: 'cart', m: false },
+    { to: '/expenses', label: 'Expenses', icon: 'wallet', m: false },
     { to: '/wishes', label: 'Wish list', icon: 'gift', m: false },
     { to: '/insights', label: 'Insights', icon: 'chart', m: false }] }
 ]

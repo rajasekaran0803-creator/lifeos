@@ -1,16 +1,17 @@
-import type { Workout, Habit, HabitLog, GoodThing, JournalEntry, Task, Project } from '../db'
+import type { Expense, Workout, Habit, HabitLog, GoodThing, JournalEntry, Task, Project } from '../db'
 import { weekDays } from './period'
 import { scheduledOn } from './habits'
 import { earnings } from './freelance'
+import { sumCents } from './expenses'
 
 export interface WeekReview {
   planned: number; done: number; open: number
   habitDone: number; habitScheduled: number
   good: GoodThing[]; journalDays: number; avgMood?: number; avgEnergy?: number
-  paid: number; workouts: number
+  paid: number; workouts: number; spent: number
 }
 /** Everything the weekly review shows, computed from live (non-deleted) rows. `today` limits scheduled habits to days that have happened. */
-export function weekReview(ws: string, today: string, d: { tasks: Task[]; habits: Habit[]; logs: HabitLog[]; good: GoodThing[]; journal: JournalEntry[]; projects: Project[]; workouts?: Workout[] }): WeekReview {
+export function weekReview(ws: string, today: string, d: { tasks: Task[]; habits: Habit[]; logs: HabitLog[]; good: GoodThing[]; journal: JournalEntry[]; projects: Project[]; workouts?: Workout[]; expenses?: Expense[] }): WeekReview {
   const days = weekDays(ws); const set = new Set(days)
   const wk = d.tasks.filter((t) => (t.dueDate ? set.has(t.dueDate) : t.horizon === 'week' && t.horizonKey === ws))
   const done = wk.filter((t) => t.status === 'done').length
@@ -21,5 +22,5 @@ export function weekReview(ws: string, today: string, d: { tasks: Task[]; habits
   const j = d.journal.filter((e) => set.has(e.date)); const avg = (k: 'mood' | 'energy') => { const v = j.map((e) => e[k]).filter((x): x is number => !!x); return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : undefined }
   const weekEndMs = new Date(days[6] + 'T23:59:59').getTime(), weekStartMs = new Date(days[0] + 'T00:00:00').getTime()
   const paid = earnings(d.projects.filter((p) => p.paidAt && p.paidAt >= weekStartMs && p.paidAt <= weekEndMs)).paid
-  return { workouts: (d.workouts ?? []).filter((w) => set.has(w.date)).length, planned: wk.length, done, open: wk.length - done, habitDone, habitScheduled, good: d.good.filter((g) => set.has(g.date)), journalDays: j.filter((e) => e.body.trim() || e.mood || e.gratitude.some(Boolean)).length, avgMood: avg('mood'), avgEnergy: avg('energy'), paid }
+  return { spent: sumCents((d.expenses ?? []).filter((e) => set.has(e.date)).map((e) => e.amount)), workouts: (d.workouts ?? []).filter((w) => set.has(w.date)).length, planned: wk.length, done, open: wk.length - done, habitDone, habitScheduled, good: d.good.filter((g) => set.has(g.date)), journalDays: j.filter((e) => e.body.trim() || e.mood || e.gratitude.some(Boolean)).length, avgMood: avg('mood'), avgEnergy: avg('energy'), paid }
 }

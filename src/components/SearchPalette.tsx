@@ -5,7 +5,7 @@ import { db } from '../db'
 import { useSel } from '../store/selection'
 import { Icon } from './Icon'
 
-const PAGES = [['Dashboard', '/'], ['Tasks', '/tasks'], ['Calendar', '/calendar'], ['Habits', '/habits'], ['Goals', '/goals'], ['Projects', '/projects'], ['Notes', '/notes'], ['Journal', '/journal'], ['Grocery', '/grocery'], ['Movies', '/movies'], ['Good things', '/good'], ['Workouts', '/workouts'], ['Learning', '/learning'], ['Wish list', '/wishes'], ['Weekly review', '/review'], ['Insights', '/insights'], ['Settings', '/settings']] as const
+const PAGES = [['Dashboard', '/'], ['Tasks', '/tasks'], ['Calendar', '/calendar'], ['Habits', '/habits'], ['Goals', '/goals'], ['Projects', '/projects'], ['Notes', '/notes'], ['Journal', '/journal'], ['Grocery', '/grocery'], ['Movies', '/movies'], ['Good things', '/good'], ['Workouts', '/workouts'], ['Learning', '/learning'], ['Wish list', '/wishes'], ['Expenses', '/expenses'], ['Weekly review', '/review'], ['Insights', '/insights'], ['Settings', '/settings']] as const
 
 export function SearchPalette() {
   const { searchOpen, setSearch, open } = useSel()
@@ -20,6 +20,7 @@ export function SearchPalette() {
   const learnAll = useLiveQuery(() => db.learning.filter((g) => !g.deletedAt).toArray(), [], [])
   const wishAll = useLiveQuery(() => db.wishes.filter((g) => !g.deletedAt).toArray(), [], [])
   const workAll = useLiveQuery(() => db.workouts.filter((g) => !g.deletedAt).toArray(), [], [])
+  const expAll = useLiveQuery(() => db.expenses.filter((g) => !g.deletedAt).toArray(), [], [])
   const journalAll = useLiveQuery(() => db.journal.filter((e) => !e.deletedAt).toArray(), [], [])
   const groceries = useLiveQuery(() => db.groceryItems.filter((g) => !g.deletedAt).toArray(), [], [])
   useEffect(() => {
@@ -44,8 +45,9 @@ export function SearchPalette() {
     const ls = n ? learnAll.filter((x) => (x.title + ' ' + (x.provider ?? '')).toLowerCase().includes(n)).slice(0, 4).map((x) => ({ key: x.id, label: `Learning: ${x.title}`, run: () => nav('/learning') })) : []
     const ws = n ? wishAll.filter((x) => x.name.toLowerCase().includes(n)).slice(0, 4).map((x) => ({ key: x.id, label: `Wish: ${x.name}`, run: () => nav('/wishes') })) : []
     const wo = n ? workAll.filter((x) => (x.title + ' ' + x.exercises.map((e) => e.name).join(' ')).toLowerCase().includes(n)).slice(0, 4).map((x) => ({ key: x.id, label: `Workout: ${x.title || x.date}`, run: () => nav('/workouts') })) : []
-    return [...ts, ...ps, ...ns, ...js, ...wo, ...ls, ...ws, ...gd, ...ms, ...gs, ...pages]
-  }, [q, tasks, movies, groceries, notesAll, projectsAll, journalAll, goodAll, workAll, learnAll, wishAll, nav, open])
+    const ex = n ? expAll.filter((x) => ((x.note ?? '') + ' ' + x.category).toLowerCase().includes(n)).slice(0, 4).map((x) => ({ key: x.id, label: `Expense: ${x.note || x.category} (${x.amount})`, run: () => nav('/expenses') })) : []
+    return [...ts, ...ps, ...ns, ...js, ...ex, ...wo, ...ls, ...ws, ...gd, ...ms, ...gs, ...pages]
+  }, [q, tasks, movies, groceries, notesAll, projectsAll, journalAll, goodAll, workAll, expAll, learnAll, wishAll, nav, open])
   if (!searchOpen) return null
   const go = (idx: number) => { items[idx]?.run(); setSearch(false) }
   return (

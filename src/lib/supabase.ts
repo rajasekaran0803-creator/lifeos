@@ -6,6 +6,10 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 export const syncConfigured = Boolean(url && key)
 export const supabase: SupabaseClient | null = syncConfigured ? createClient(url!, key!, { auth: { persistSession: true, autoRefreshToken: true } }) : null
 
+/** Supabase errors are plain objects, not Error instances, so turn them into readable text (message + details + hint + code). */
+export function describeError(e: { message?: string; details?: string; hint?: string; code?: string }) {
+  return [e.message, e.details, e.hint && `Hint: ${e.hint}`, e.code && `(${e.code})`].filter(Boolean).join(' ') || 'Unknown error'
+}
 const PAGE = 1000
 export const supabaseRemote: Remote = {
   async pull(since) {
@@ -15,7 +19,7 @@ export const supabaseRemote: Remote = {
       // After the first page use >= so rows sharing the last timestamp are not skipped; ids de-duplicate.
       const q = supabase!.from('records').select('id,kind,data,updated_at,deleted_at')
       const { data, error } = await (first ? q.gt('updated_at', from) : q.gte('updated_at', from)).order('updated_at').order('id').limit(PAGE)
-      if (error) throw error
+      if (error) throw new Error(describeError(error))
       const rows = (data ?? []) as RemoteRow[]
       const before = seen.size
       for (const r of rows) seen.set(r.id, r)
@@ -27,7 +31,7 @@ export const supabaseRemote: Remote = {
   async push(rows) {
     for (let i = 0; i < rows.length; i += 500) {
       const { error } = await supabase!.from('records').upsert(rows.slice(i, i + 500), { onConflict: 'user_id,id' })
-      if (error) throw error
+      if (error) throw new Error(describeError(error))
     }
   }
 }

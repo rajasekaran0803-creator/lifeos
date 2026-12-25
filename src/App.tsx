@@ -18,6 +18,7 @@ import { GoodThings } from './pages/GoodThings'
 import { Learning } from './pages/Learning'
 import { Wishes } from './pages/Wishes'
 import { Workouts } from './pages/Workouts'
+import { Expenses } from './pages/Expenses'
 import { Review } from './pages/Review'
 import { More } from './pages/More'
 import { Settings } from './pages/Settings'
@@ -49,6 +50,7 @@ export default function App() {
             <Route path="learning" element={<Learning />} />
             <Route path="wishes" element={<Wishes />} />
             <Route path="workouts" element={<Workouts />} />
+            <Route path="expenses" element={<Expenses />} />
             <Route path="review" element={<Review />} />
             <Route path="more" element={<More />} />
             <Route path="settings" element={<Settings />} />

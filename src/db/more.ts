@@ -46,3 +46,20 @@ export const deletePlan = (id: string) => updatePlan(id, { deletedAt: now() })
 export const restorePlan = (id: string) => updatePlan(id, { deletedAt: undefined })
 /** Start a session from a plan: same exercises, empty sets ready to fill in. */
 export const startFromPlan = (plan: WorkoutPlan) => addWorkout(plan.kind, { title: plan.name, planId: plan.id, exercises: plan.exercises.map((e) => newExercise(e.name, e.mode, e.sets)) })
+
+// ---- Expenses
+import type { Budget, Expense, ExpenseCategory } from './index'
+export async function addExpense(amount: number, category: ExpenseCategory, note = '', date = todayISO()) {
+  const t = now(); const e: Expense = { id: newId(), date, amount, category, note: note.trim() || undefined, createdAt: t, updatedAt: t, dirty: 1 }
+  await db.expenses.add(e); return e
+}
+export const updateExpense = (id: string, p: Partial<Expense>) => db.expenses.update(id, { ...p, updatedAt: now(), dirty: 1 })
+export const deleteExpense = (id: string) => updateExpense(id, { deletedAt: now() })
+export const restoreExpense = (id: string) => updateExpense(id, { deletedAt: undefined })
+/** One overall monthly budget row; setting 0 removes it. */
+export async function setBudget(amount: number) {
+  const rows = (await db.budgets.toArray()).filter((b) => !b.deletedAt && b.category === 'all').sort((a, b) => b.updatedAt - a.updatedAt)
+  const t = now()
+  if (rows[0]) return amount > 0 ? db.budgets.update(rows[0].id, { amount, updatedAt: t, dirty: 1 }) : db.budgets.update(rows[0].id, { deletedAt: t, updatedAt: t, dirty: 1 })
+  if (amount > 0) { const b: Budget = { id: newId(), category: 'all', amount, createdAt: t, updatedAt: t, dirty: 1 }; await db.budgets.add(b) }
+}

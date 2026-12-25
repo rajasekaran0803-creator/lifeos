@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { NAV_GROUPS } from '../components/Shell'
 
-const SUB: Record<string, string> = { '/review': 'Look back at your week', '/goals': 'Milestones and progress', '/workouts': 'Gym, calisthenics, cardio', '/learning': 'Courses and certifications', '/projects': 'Freelance and personal projects', '/notes': 'Folders, checklists, links', '/journal': 'Daily entry, mood, gratitude', '/good': 'Good things that happened', '/movies': 'To watch and watched', '/grocery': 'Shopping list by aisle', '/wishes': 'Things you want to buy', '/insights': 'Completion and overdue' }
+const SUB: Record<string, string> = { '/review': 'Look back at your week', '/goals': 'Milestones and progress', '/workouts': 'Gym, calisthenics, cardio', '/learning': 'Courses and certifications', '/projects': 'Freelance and personal projects', '/notes': 'Folders, checklists, links', '/journal': 'Daily entry, mood, gratitude', '/good': 'Good things that happened', '/movies': 'To watch and watched', '/grocery': 'Shopping list by aisle', '/expenses': 'Track what you spend', '/wishes': 'Things you want to buy', '/insights': 'Completion and overdue' }
 export function More() {
   return (
     <div className="flex flex-col gap-5">

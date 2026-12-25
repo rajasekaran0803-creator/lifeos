@@ -110,6 +110,17 @@ export interface WorkoutPlan {
   createdAt: number; updatedAt: number; deletedAt?: number; dirty: 0 | 1
 }
 
+export type ExpenseCategory = 'food' | 'groceries' | 'transport' | 'bills' | 'shopping' | 'health' | 'fun' | 'education' | 'family' | 'other'
+export interface Expense {
+  id: string; date: string; amount: number; category: ExpenseCategory; note?: string
+  createdAt: number; updatedAt: number; deletedAt?: number; dirty: 0 | 1
+}
+/** Monthly budget. category 'all' = overall budget. */
+export interface Budget {
+  id: string; category: 'all'; amount: number
+  createdAt: number; updatedAt: number; deletedAt?: number; dirty: 0 | 1
+}
+
 export interface Setting { key: string; value: unknown }
 
 class LifeOSDB extends Dexie {
@@ -127,6 +138,8 @@ class LifeOSDB extends Dexie {
   learning!: Table<LearnItem, string>
   wishes!: Table<Wish, string>
   workouts!: Table<Workout, string>
+  expenses!: Table<Expense, string>
+  budgets!: Table<Budget, string>
   workoutPlans!: Table<WorkoutPlan, string>
   constructor(name = 'lifeos') {
     super(name)
@@ -157,6 +170,10 @@ class LifeOSDB extends Dexie {
     this.version(6).stores({
       workouts: 'id, date, kind, updatedAt, deletedAt, dirty',
       workoutPlans: 'id, updatedAt, deletedAt, dirty'
+    })
+    this.version(7).stores({
+      expenses: 'id, date, category, updatedAt, deletedAt, dirty',
+      budgets: 'id, updatedAt, deletedAt, dirty'
     })
   }
 }

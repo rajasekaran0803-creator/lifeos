@@ -14,4 +14,4 @@ export function earnings(ps: Pick<Project, 'billing' | 'amount' | 'hours' | 'pay
   }
   return { paid, outstanding, notInvoiced }
 }
-export const money = (n: number, cur: string) => `${cur} ${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`
+export const money = (n: number, cur: string) => `${cur} ${n.toLocaleString('en-US', Number.isInteger(n) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`

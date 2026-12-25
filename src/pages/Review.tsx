@@ -21,14 +21,15 @@ export function Review() {
   const journal = useLiveQuery(() => db.journal.filter((j) => !j.deletedAt).toArray(), [], [])
   const projects = useLiveQuery(() => db.projects.filter((p) => !p.deletedAt).toArray(), [], [])
   const workouts = useLiveQuery(() => db.workouts.filter((w) => !w.deletedAt).toArray(), [], [])
-  const r = weekReview(ws, today, { tasks, habits, logs, good, journal, projects, workouts })
+  const expenses = useLiveQuery(() => db.expenses.filter((w) => !w.deletedAt).toArray(), [], [])
+  const r = weekReview(ws, today, { tasks, habits, logs, good, journal, projects, workouts, expenses })
   const days = weekDays(ws); const next = toISO(addDays(new Date(ws + 'T00:00:00'), 7))
   const fmt = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
   const unfinished = tasks.filter((t) => t.status !== 'done' && (t.dueDate ? days.includes(t.dueDate) : t.horizon === 'week' && t.horizonKey === ws))
   const shift = (n: number) => setWs(toISO(addDays(new Date(ws + 'T00:00:00'), n * 7)))
   const moveOn = () => Promise.all(unfinished.map((t) => updateTask(t.id, t.dueDate ? { dueDate: toISO(addDays(new Date(t.dueDate + 'T00:00:00'), 7)) } : { horizonKey: next })))
   const toNote = async () => {
-    const body = `# Week ${fmt(days[0])} – ${fmt(days[6])}\n\n- Tasks: ${r.done} of ${r.planned} done\n- Habits: ${r.habitDone} of ${r.habitScheduled} check-ins\n- Workouts: ${r.workouts}\n- Journal days: ${r.journalDays}${r.avgMood ? `\n- Average mood: ${r.avgMood}/5` : ''}\n\n## Good things\n${r.good.length ? r.good.map((g) => `- ${g.text}`).join('\n') : '- (none recorded)'}\n\n## Still open\n${unfinished.length ? unfinished.map((t) => `- [ ] ${t.title}`).join('\n') : '- All done'}\n`
+    const body = `# Week ${fmt(days[0])} – ${fmt(days[6])}\n\n- Tasks: ${r.done} of ${r.planned} done\n- Habits: ${r.habitDone} of ${r.habitScheduled} check-ins\n- Workouts: ${r.workouts}${r.spent ? `\n- Spent: ${money(r.spent, cur)}` : ''}\n- Journal days: ${r.journalDays}${r.avgMood ? `\n- Average mood: ${r.avgMood}/5` : ''}\n\n## Good things\n${r.good.length ? r.good.map((g) => `- ${g.text}`).join('\n') : '- (none recorded)'}\n\n## Still open\n${unfinished.length ? unfinished.map((t) => `- [ ] ${t.title}`).join('\n') : '- All done'}\n`
     await createNote({ title: `Weekly review ${fmt(days[0])}`, body, folder: 'Reviews' }); nav('/notes')
   }
   const Stat = ({ l, v, s, c }: { l: string; v: string; s: string; c: string }) => <div className={`rounded-[28px] p-5 ${c}`}><p className="text-sm font-extrabold">{l}</p><p className="text-4xl font-extrabold tracking-tight">{v}</p><p className="text-xs font-semibold opacity-80">{s}</p></div>
@@ -49,6 +50,7 @@ export function Review() {
         <Stat l="Workouts" v={String(r.workouts)} s="sessions this week" c="bg-sf" />
         <Stat l="Journal" v={`${r.journalDays}/7`} s={r.avgMood ? `mood ${r.avgMood}/5 · energy ${r.avgEnergy ?? '–'}/5` : 'days written'} c="bg-[#232323] text-[#F2F2EE]" />
       </div>
+      {r.spent > 0 && <p className="rounded-[28px] bg-sf p-4 font-extrabold">Spent this week: {money(r.spent, cur)}</p>}
       {r.paid > 0 && <p className="rounded-[28px] bg-sf p-4 font-extrabold">Paid this week: {money(r.paid, cur)}</p>}
       <section aria-label="Good things" className="rounded-[32px] bg-sf p-5 flex flex-col gap-2"><h2 className="font-extrabold text-lg">Good things this week</h2>
         {r.good.map((g) => <p key={g.id} className="flex gap-2 font-semibold"><Icon n="spark" size={18} />{g.text}</p>)}{!r.good.length && <p className="text-mu font-semibold">Nothing recorded.</p>}</section>

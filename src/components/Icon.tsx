@@ -32,6 +32,7 @@ const P: Record<string, string> = {
   repeat: 'M17 2l3 3-3 3M20 5H8a4 4 0 00-4 4v1M7 22l-3-3 3-3M4 19h12a4 4 0 004-4v-1',
   review: 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5',
   dumbbell: 'M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11',
+  wallet: 'M4 7a2 2 0 012-2h12v4M4 7v11a2 2 0 002 2h14V9H6a2 2 0 01-2-2zM16 14.5h.01',
   undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3'
 }
 export function Icon({ n, size = 20, sw = 2, fill = 'none' }: { n: keyof typeof P | string; size?: number; sw?: number; fill?: string }) {
