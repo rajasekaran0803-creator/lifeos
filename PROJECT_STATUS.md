@@ -30,11 +30,36 @@ Phase 3a — Habits and Goals (done)
 - Dashboard: Habits today and Goals cards; mobile nav now Home, Tasks, Calendar, Habits, More
 - Everything syncs and exports; 20 tests passing
 
+Phase 3b — Lists (done)
+- Grocery: aisles, quantity from the text ("2 kg rice", "milk x2"), check off into an "In the basket" section, Clear bought with Undo
+- Movies: movies and series, optional year, To watch / Watched tabs, 1-5 star rating, notes, "Pick one for me"
+- Both sync, export and appear in Ctrl+K search; the apps start empty (no sample data); 23 tests passing
+
+Phase 6 — Workouts (done)
+- Session log with types Calisthenics, Strength, Cardio, Mobility, Other; each exercise is measured as bodyweight reps, reps + weight, or time (holds like plank, L-sit, handstand)
+- Reusable plans ("Push day", "Skills practice") you can start with one tap; Progress tab with personal bests per exercise; counted in the weekly review and Ctrl+K search
+- 41 tests passing
+
+Phase 5 — Your life areas (done)
+- Tasks: Day, Week, Month and Board views; undated tasks can be planned "this week" or "this month"; unfinished tasks from last week show as "Carried over"; repeating tasks (daily, weekly, monthly) create the next one when completed
+- Good things: one-tap log with categories, streak, month calendar, "show a good memory"; quick card on the Dashboard
+- Learning: courses, certifications, skills, books with progress, target and exam dates, certificate earned
+- Wish list: price, priority, needed-by, saving/bought, total still wanted, 30-day reminder
+- Projects: client, fixed or hourly billing, payment status, earnings summary (currency set in Settings, default AED)
+- Weekly review: tasks, habits, good things, journal, payments; move unfinished to next week; save as a note
+- Sidebar grouped Plan / Grow / Work / Life; everything syncs, is in backups and in Ctrl+K search; 38 tests passing
+
+Phase 4 — Projects, Notes, Journal (done)
+- Projects: board by status (drag between columns), progress from linked tasks, due date, color, description, add tasks inside a project, link tasks from the task panel
+- Notes: folders, tags, pinned and favorites, search, Markdown (headings, bold, lists, checklists you can tick, code blocks), [[links]] between notes with "linked from", autosave, version history with restore, optional project link
+- Journal: one entry per day, mood and energy, three gratitude lines, past entries with search, streak, 14-day mood trend; Quick capture on the Dashboard appends to today's entry
+- All sync, export and appear in Ctrl+K search; 28 tests passing
+
 Scope decisions (from you): weather, water intake, quotes, Finance and extra KPI/analytics widgets are out.
 
 Not done yet (next)
 - Themes (Lime, Sand, Blue) and customizable dashboard widgets
-- Eisenhower matrix, Projects board, Focus/Pomodoro, Notes, Journal
+- Eisenhower matrix, Focus/Pomodoro, weekly review
 - Real-server test of sync with two devices (needs your Supabase project)
 - Habits, Goals; touch scheduling and mobile day view; recurring tasks
 - Drag-and-drop on touch screens (use the detail panel for now), resize blocks by dragging, subtasks, recurrence

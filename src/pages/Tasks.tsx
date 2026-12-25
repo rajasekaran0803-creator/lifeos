@@ -6,6 +6,10 @@ import { TaskCard } from '../components/TaskCard'
 import { cn } from '../lib/cn'
 import { setStatus } from '../db/tasks'
 import { findConflicts } from '../lib/schedule'
+import { DayView, MonthView, WeekView } from '../components/TaskViews'
+
+const VIEWS = [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['board', 'Board']] as const
+type View = (typeof VIEWS)[number][0]
 
 const COLS: { id: Status; label: string }[] = [
   { id: 'inbox', label: 'Inbox' }, { id: 'todo', label: 'To do' }, { id: 'doing', label: 'Doing' },
@@ -14,6 +18,8 @@ const COLS: { id: Status; label: string }[] = [
 
 export function Tasks() {
   const tasks = useLiveQuery(() => db.tasks.filter((t) => !t.deletedAt).toArray(), [], [])
+  const [view, setViewState] = useState<View>(() => { try { return (localStorage.getItem('tasksView') as View) || 'day' } catch { return 'day' } })
+  const setView = (v: View) => { setViewState(v); try { localStorage.setItem('tasksView', v) } catch { /* ignore */ } }
   const [col, setCol] = useState<Status>('todo')
   const [over, setOver] = useState<Status | null>(null)
   const conflicts = findConflicts(tasks)
@@ -21,6 +27,11 @@ export function Tasks() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="text-4xl font-extrabold tracking-tight">Tasks</h1>
+      <div role="tablist" aria-label="Task view" className="flex gap-2">
+        {VIEWS.map(([id, label]) => <button key={id} role="tab" aria-selected={view === id} onClick={() => setView(id)} className={cn('h-11 px-5 rounded-full font-bold text-sm', view === id ? 'bg-lime text-[#1F1F1F]' : 'bg-sf')}>{label}</button>)}
+      </div>
+      {view === 'day' && <DayView />}{view === 'week' && <WeekView />}{view === 'month' && <MonthView />}
+      {view === 'board' && <>
       <QuickAdd />
       {/* Mobile: status pills */}
       <div role="tablist" aria-label="Status" className="lg:hidden flex gap-2 overflow-x-auto -mx-4 px-4">
@@ -45,6 +56,7 @@ export function Tasks() {
           </section>
         ))}
       </div>
+      </>}
     </div>
   )
 }

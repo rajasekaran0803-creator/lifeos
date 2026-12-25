@@ -1,8 +1,7 @@
 import { create } from 'zustand'
 import type { Session } from '@supabase/supabase-js'
 import { supabase, supabaseRemote, syncConfigured } from '../lib/supabase'
-import { syncOnce } from '../lib/sync'
-import { db } from '../db'
+import { syncOnce, syncedTables } from '../lib/sync'
 
 export type SyncState = 'local' | 'signed-out' | 'idle' | 'syncing' | 'offline' | 'error'
 interface S {
@@ -26,7 +25,7 @@ export const useSync = create<S>((set, get) => ({
     setInterval(() => get().syncNow(), 60_000)
     // sync shortly after any local change
     let t: ReturnType<typeof setTimeout> | undefined
-    for (const table of [db.tasks, db.habits, db.habitLogs, db.goals]) {
+    for (const table of syncedTables().map((x) => x.table)) {
       table.hook('creating', () => { clearTimeout(t); t = setTimeout(() => get().syncNow(), 1500) })
       table.hook('updating', () => { clearTimeout(t); t = setTimeout(() => get().syncNow(), 1500) })
     }

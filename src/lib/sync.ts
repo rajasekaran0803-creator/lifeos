@@ -12,7 +12,11 @@ export interface Synced { kind: string; table: Table<any, string> }
 
 export const syncedTables = (): Synced[] => [
   { kind: 'task', table: db.tasks }, { kind: 'habit', table: db.habits },
-  { kind: 'habitLog', table: db.habitLogs }, { kind: 'goal', table: db.goals }
+  { kind: 'habitLog', table: db.habitLogs }, { kind: 'goal', table: db.goals },
+  { kind: 'grocery', table: db.groceryItems }, { kind: 'movie', table: db.movies },
+  { kind: 'project', table: db.projects }, { kind: 'note', table: db.notes }, { kind: 'journal', table: db.journal },
+  { kind: 'goodThing', table: db.goodThings }, { kind: 'learning', table: db.learning }, { kind: 'wish', table: db.wishes },
+  { kind: 'workout', table: db.workouts }, { kind: 'workoutPlan', table: db.workoutPlans }
 ]
 
 const LAST = 'lastSyncAt'

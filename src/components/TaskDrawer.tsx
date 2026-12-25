@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { db, type Priority, type Status } from '../db'
+import { db, type Priority, type Recurrence, type Status } from '../db'
 import { deleteTask, restoreTask, updateTask } from '../db/tasks'
 import { useSel } from '../store/selection'
 import { useToast } from '../store/toast'
 import { Icon } from './Icon'
 import { cn } from '../lib/cn'
+import { monthKey, weekStart } from '../lib/period'
+import { todayISO } from '../lib/date'
 
 const PRI: Priority[] = ['none', 'low', 'medium', 'high', 'urgent']
 const STA: Status[] = ['inbox', 'todo', 'doing', 'waiting', 'done']
@@ -15,6 +17,7 @@ export function TaskDrawer() {
   const { openId, open } = useSel()
   const push = useToast((s) => s.push)
   const goals = useLiveQuery(() => db.goals.filter((g) => !g.deletedAt).toArray(), [], [])
+  const projects = useLiveQuery(() => db.projects.filter((p) => !p.deletedAt).toArray(), [], [])
   const task = useLiveQuery(() => (openId ? db.tasks.get(openId) : undefined), [openId])
   const [title, setTitle] = useState(''); const [notes, setNotes] = useState(''); const [tags, setTags] = useState('')
   useEffect(() => { if (task) { setTitle(task.title); setNotes(task.notes ?? ''); setTags(task.tags.join(', ')) } }, [task?.id])
@@ -54,12 +57,30 @@ export function TaskDrawer() {
               className={cn('h-11 px-4 rounded-full font-bold text-sm capitalize', task.priority === p ? 'bg-lime text-[#1F1F1F]' : 'bg-sf')}>{p === 'none' ? 'No priority' : p}</button>
           ))}
         </div>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="flex flex-col gap-1 text-sm font-bold">Repeats
+            <select className={field} value={task.recurrence ?? ''} onChange={(e) => save({ recurrence: (e.target.value || undefined) as Recurrence | undefined })}>
+              <option value="">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option>
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-sm font-bold">Plan for
+            <select className={field} disabled={!!task.dueDate} value={task.dueDate ? '' : task.horizon ?? ''} onChange={(e) => { const h = (e.target.value || undefined) as 'week' | 'month' | undefined; save({ horizon: h, horizonKey: h === 'week' ? weekStart(todayISO()) : h === 'month' ? monthKey(todayISO()) : undefined }) }}>
+              <option value="">{task.dueDate ? 'Has a date' : 'No plan'}</option><option value="week">This week</option><option value="month">This month</option>
+            </select>
+          </label>
+        </div>
+        {task.recurrence && !task.dueDate && <p className="text-xs font-bold text-mu -mt-2">Give this task a date so the next one can be created when you complete it.</p>}
         <label className="flex flex-col gap-1 text-sm font-bold">Tags (comma separated)
           <input className={field} value={tags} onChange={(e) => setTags(e.target.value)} onBlur={() => save({ tags: tags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean) })} />
         </label>
         <label className="flex flex-col gap-1 text-sm font-bold">Goal
           <select className={field} value={task.goalId ?? ''} onChange={(e) => save({ goalId: e.target.value || undefined })}>
             <option value="">None</option>{goals.map((g) => <option key={g.id} value={g.id}>{g.title}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-bold">Project
+          <select className={field} value={task.projectId ?? ''} onChange={(e) => save({ projectId: e.target.value || undefined })}>
+            <option value="">None</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-sm font-bold">Notes

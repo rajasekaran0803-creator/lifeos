@@ -9,6 +9,16 @@ import { Calendar } from './pages/Calendar'
 import { Insights } from './pages/Insights'
 import { Habits } from './pages/Habits'
 import { Goals } from './pages/Goals'
+import { Grocery } from './pages/Grocery'
+import { Movies } from './pages/Movies'
+import { Projects } from './pages/Projects'
+import { Notes } from './pages/Notes'
+import { Journal } from './pages/Journal'
+import { GoodThings } from './pages/GoodThings'
+import { Learning } from './pages/Learning'
+import { Wishes } from './pages/Wishes'
+import { Workouts } from './pages/Workouts'
+import { Review } from './pages/Review'
 import { More } from './pages/More'
 import { Settings } from './pages/Settings'
 
@@ -30,6 +40,16 @@ export default function App() {
             <Route path="insights" element={<Insights />} />
             <Route path="habits" element={<Habits />} />
             <Route path="goals" element={<Goals />} />
+            <Route path="grocery" element={<Grocery />} />
+            <Route path="movies" element={<Movies />} />
+            <Route path="projects" element={<Projects />} />
+            <Route path="notes" element={<Notes />} />
+            <Route path="journal" element={<Journal />} />
+            <Route path="good" element={<GoodThings />} />
+            <Route path="learning" element={<Learning />} />
+            <Route path="wishes" element={<Wishes />} />
+            <Route path="workouts" element={<Workouts />} />
+            <Route path="review" element={<Review />} />
             <Route path="more" element={<More />} />
             <Route path="settings" element={<Settings />} />
           </Route>

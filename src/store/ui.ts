@@ -2,11 +2,12 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
 type Theme = 'light' | 'dark' | 'system'
-interface UI { theme: Theme; setTheme: (t: Theme) => void; name: string; setName: (n: string) => void }
+interface UI { theme: Theme; setTheme: (t: Theme) => void; name: string; setName: (n: string) => void; currency: string; setCurrency: (c: string) => void }
 
 export const useUI = create<UI>()(persist((set) => ({
   theme: 'system', setTheme: (theme) => set({ theme }),
-  name: '', setName: (name) => set({ name })
+  name: '', setName: (name) => set({ name }),
+  currency: 'AED', setCurrency: (currency) => set({ currency: currency.trim().toUpperCase().slice(0, 4) })
 }), { name: 'lifeos-ui' }))
 
 export function applyTheme(t: Theme) {

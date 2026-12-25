@@ -4,6 +4,9 @@ import { todayISO } from '../lib/date'
 import { useUI } from '../store/ui'
 import { QuickAdd } from '../components/QuickAdd'
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { appendToToday } from '../db/modules'
+import { addGood } from '../db/more'
 import { useHabitData } from './Habits'
 import { scheduledOn, currentStreak } from '../lib/habits'
 import { toggleCheckin } from '../db/habits'
@@ -19,7 +22,10 @@ export function Dashboard() {
   const tasks = useLiveQuery(() => db.tasks.filter((t) => !t.deletedAt).toArray(), [], [])
   const { habits, done: hdone } = useHabitData()
   const goals = useLiveQuery(() => db.goals.filter((g) => !g.deletedAt).toArray(), [], [])
+  const [cap, setCap] = useState(''); const [capped, setCapped] = useState(false)
   const today = todayISO()
+  const goodToday = useLiveQuery(() => db.goodThings.where('date').equals(todayISO()).filter((g) => !g.deletedAt).toArray(), [], [])
+  const [gt, setGt] = useState('')
   const hToday = habits.filter((h) => !h.pausedAt && scheduledOn(h.days, today))
   const due = tasks.filter((t) => t.dueDate && t.dueDate <= today)
   const done = due.filter((t) => t.status === 'done').length
@@ -47,6 +53,19 @@ export function Dashboard() {
         {top.map((t) => <TaskCard key={t.id} t={t} />)}
         {!top.length && <p className="text-mu font-semibold">Nothing due. Add a task with a date to plan your day.</p>}
       </section>
+      <form aria-label="Journal quick capture" onSubmit={async (e) => { e.preventDefault(); if (!cap.trim()) return; await appendToToday(cap); setCap(''); setCapped(true); setTimeout(() => setCapped(false), 2500) }} className="rounded-[32px] bg-sf p-5 flex flex-col gap-2">
+        <label htmlFor="qc" className="font-extrabold">Quick capture</label>
+        <div className="flex gap-2"><input id="qc" value={cap} onChange={(e) => setCap(e.target.value)} placeholder="What’s on your mind? Saved to today’s journal" autoComplete="off" className="flex-1 min-w-0 h-12 rounded-full bg-sf2 px-5 font-semibold" />
+          <button disabled={!cap.trim()} className="h-12 px-5 rounded-full bg-[#232323] text-[#F2F2EE] font-extrabold text-sm disabled:opacity-40">Save</button></div>
+        <p className="text-xs font-bold text-mu min-h-4" aria-live="polite">{capped ? 'Added to today’s journal.' : ''}</p>
+      </form>
+      <form aria-label="Good thing today" onSubmit={async (e) => { e.preventDefault(); if (!gt.trim()) return; await addGood(gt); setGt('') }} className="rounded-[32px] bg-lav text-[#1F1F1F] p-5 flex flex-col gap-2">
+        <label htmlFor="gtd" className="font-extrabold">Good thing today? <span className="font-bold opacity-70">{goodToday.length ? `${goodToday.length} so far` : ''}</span></label>
+        <div className="flex gap-2"><input id="gtd" value={gt} onChange={(e) => setGt(e.target.value)} placeholder="Something good that happened" autoComplete="off" className="flex-1 min-w-0 h-12 rounded-full bg-white/60 px-5 font-semibold placeholder:text-[#4a4a47]" />
+          <button disabled={!gt.trim()} className="h-12 px-5 rounded-full bg-[#232323] text-[#F2F2EE] font-extrabold text-sm disabled:opacity-40">Add</button></div>
+        {goodToday.slice(-2).map((g) => <p key={g.id} className="text-sm font-bold flex gap-2"><Icon n="spark" size={16} />{g.text}</p>)}
+        <Link to="/good" className="text-sm font-extrabold underline min-h-11 flex items-center">See all good things</Link>
+      </form>
       <div className="grid gap-5 lg:grid-cols-2 items-start">
         <section aria-label="Habits today" className="rounded-[32px] bg-sf p-5 flex flex-col gap-2">
           <div className="flex items-center justify-between"><h2 className="text-xl font-extrabold">Habits today</h2><Link to="/habits" className="text-sm font-extrabold underline min-h-11 flex items-center">All habits</Link></div>

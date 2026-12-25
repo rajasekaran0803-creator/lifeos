@@ -13,8 +13,11 @@ export async function backupDue(hasData: boolean, now = Date.now()) {
   const last = (await db.settings.get(BACKUP_KEY))?.value as number | undefined
   return !last || now - last > BACKUP_EVERY_DAYS * 86400_000
 }
+/** Backup key -> table. Keys keep the names older backups used. */
+export const BACKUP_TABLES = () => ({ tasks: db.tasks, habits: db.habits, habitLogs: db.habitLogs, goals: db.goals, groceryItems: db.groceryItems, movies: db.movies, projects: db.projects, notes: db.notes, journal: db.journal, goodThings: db.goodThings, learning: db.learning, wishes: db.wishes, workouts: db.workouts, workoutPlans: db.workoutPlans })
 export async function exportBackup() {
-  const data = { app: 'lifeos', version: 1, exportedAt: new Date().toISOString(), tasks: await db.tasks.toArray(), habits: await db.habits.toArray(), habitLogs: await db.habitLogs.toArray(), goals: await db.goals.toArray() }
+  const data: Record<string, unknown> = { app: 'lifeos', version: 1, exportedAt: new Date().toISOString() }
+  for (const [key, table] of Object.entries(BACKUP_TABLES())) data[key] = await table.toArray()
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
   a.download = `lifeos-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click()

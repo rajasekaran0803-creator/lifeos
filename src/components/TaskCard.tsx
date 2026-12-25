@@ -32,6 +32,7 @@ export function TaskCard({ t, conflict }: { t: Task; conflict?: boolean }) {
       </div>
       <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-xs font-bold pl-10">
         <span className="flex items-center gap-1"><Icon n="clock" size={13} />{friendlyDate(t.dueDate)}{t.startTime ? ` · ${t.startTime}` : ''}{overdue ? ' · overdue' : ''}</span>
+        {t.recurrence && <span className="flex items-center gap-1"><Icon n="repeat" size={13} />{t.recurrence}</span>}
         {t.priority !== 'none' && <span className="px-2.5 py-0.5 rounded-full border-2 border-current">{LABEL[t.priority]}</span>}
         {t.tags.map((g) => <span key={g} className="opacity-80">#{g}</span>)}
         {conflict && <span className="px-2.5 py-0.5 rounded-full bg-amber text-[#1F1F1F]">Conflict</span>}

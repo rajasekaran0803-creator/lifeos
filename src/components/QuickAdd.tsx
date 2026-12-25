@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react'
 import { parseQuickAdd } from '../lib/parse'
 import { quickAdd } from '../db/tasks'
 import { friendlyDate } from '../lib/date'
+import type { Task } from '../db'
 import { Icon } from './Icon'
 
-export function QuickAdd() {
+export function QuickAdd({ defaults, hint }: { defaults?: Partial<Task>; hint?: string }) {
   const [v, setV] = useState('')
   const p = useMemo(() => parseQuickAdd(v), [v])
   const chips = [p.dueDate && friendlyDate(p.dueDate), p.startTime, p.priority && `${p.priority}`, p.durationMin && `${p.durationMin} min`, ...p.tags.map((t) => `#${t}`)].filter(Boolean) as string[]
-  const submit = async (e: React.FormEvent) => { e.preventDefault(); if (await quickAdd(v)) setV('') }
+  const submit = async (e: React.FormEvent) => { e.preventDefault(); if (await quickAdd(v, defaults)) setV('') }
   return (
     <form onSubmit={submit} className="rounded-[32px] bg-ink text-[#F2F2EE] p-4 flex flex-col gap-3">
       <div className="flex items-center gap-2 bg-white/10 rounded-full pl-4 pr-1.5 h-14">
@@ -19,7 +20,7 @@ export function QuickAdd() {
       </div>
       <div className="flex gap-2 flex-wrap text-xs font-bold min-h-7" aria-live="polite">
         {chips.length ? <><span className="text-[#C9C9C2] self-center">We understood:</span>{chips.map((c) => <span key={c} className="px-3 py-1.5 rounded-full bg-lav text-[#1F1F1F]">{c}</span>)}</>
-          : <span className="text-[#A8A8A1]">Try dates, times, priority, #tags and durations like 30m.</span>}
+          : <span className="text-[#A8A8A1]">{hint ?? 'Try dates, times, priority, #tags and durations like 30m.'}</span>}
       </div>
     </form>
   )

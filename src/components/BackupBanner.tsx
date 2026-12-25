@@ -6,7 +6,7 @@ import { useSync } from '../store/sync'
 
 /** Reminds you to export a backup weekly. Hidden for signed-in users, whose data is already on the server. */
 export function BackupBanner() {
-  const count = useLiveQuery(() => db.tasks.count(), [], 0)
+  const count = useLiveQuery(async () => (await db.tasks.count()) + (await db.habits.count()) + (await db.goals.count()) + (await db.groceryItems.count()) + (await db.movies.count()) + (await db.projects.count()) + (await db.notes.count()) + (await db.journal.count()) + (await db.goodThings.count()) + (await db.learning.count()) + (await db.wishes.count()) + (await db.workouts.count()) + (await db.workoutPlans.count()), [], 0)
   const signedIn = useSync((s) => !!s.session)
   const [due, setDue] = useState(false)
   useEffect(() => { backupDue(count > 0).then(setDue) }, [count])

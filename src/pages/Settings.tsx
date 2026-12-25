@@ -5,7 +5,7 @@ import { cn } from '../lib/cn'
 import { useEffect, useState } from 'react'
 import { useSync } from '../store/sync'
 import { syncConfigured } from '../lib/supabase'
-import { exportBackup } from '../lib/safety'
+import { exportBackup, BACKUP_TABLES } from '../lib/safety'
 import { requestPersistence } from '../lib/safety'
 
 function Account() {
@@ -38,16 +38,13 @@ function Account() {
 export function Settings() {
   const [persisted, setPersisted] = useState<boolean | null>(null)
   useEffect(() => { requestPersistence().then(setPersisted) }, [])
-  const { theme, setTheme, name, setName } = useUI()
+  const { theme, setTheme, name, setName, currency, setCurrency } = useUI()
   const file = useRef<HTMLInputElement>(null)
   const exportData = exportBackup
   const importData = async (f: File) => {
     const d = JSON.parse(await f.text())
     if (d.app !== 'lifeos' || !Array.isArray(d.tasks)) return alert('This is not a LifeOS backup file.')
-    await db.tasks.bulkPut(d.tasks)
-    if (Array.isArray(d.habits)) await db.habits.bulkPut(d.habits)
-    if (Array.isArray(d.habitLogs)) await db.habitLogs.bulkPut(d.habitLogs)
-    if (Array.isArray(d.goals)) await db.goals.bulkPut(d.goals)
+    for (const [key, table] of Object.entries(BACKUP_TABLES())) if (Array.isArray(d[key])) await (table as { bulkPut(r: unknown[]): Promise<unknown> }).bulkPut(d[key])
   }
   const card = 'rounded-[32px] bg-sf p-6 flex flex-col gap-4'
   const btn = 'h-12 px-5 rounded-full font-extrabold text-sm'
@@ -64,6 +61,9 @@ export function Settings() {
         </div>
         <label className="flex flex-col gap-1 font-bold text-sm">Your name
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Optional" className="h-12 rounded-full bg-sf2 px-5 font-semibold" />
+        </label>
+        <label className="flex flex-col gap-1 font-bold text-sm">Currency (for Projects and Wish list)
+          <input value={currency} onChange={(e) => setCurrency(e.target.value)} maxLength={4} className="h-12 rounded-full bg-sf2 px-5 font-semibold w-32" />
         </label>
       </section>
       <section className={card} aria-label="Account and sync">
