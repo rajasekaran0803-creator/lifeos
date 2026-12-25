@@ -121,6 +121,16 @@ export interface Budget {
   createdAt: number; updatedAt: number; deletedAt?: number; dirty: 0 | 1
 }
 
+export type ThoughtTone = 'positive' | 'neutral' | 'negative'
+export interface Thought {
+  id: string; date: string; hour: number; tone: ThoughtTone; note?: string; reframe?: string
+  createdAt: number; updatedAt: number; deletedAt?: number; dirty: 0 | 1
+}
+export interface Alarm {
+  id: string; label: string; time: string; days: number[] // 0 = Sunday .. 6 = Saturday; empty = every day
+  enabled: boolean; createdAt: number; updatedAt: number; deletedAt?: number; dirty: 0 | 1
+}
+
 export interface Setting { key: string; value: unknown }
 
 class LifeOSDB extends Dexie {
@@ -141,6 +151,8 @@ class LifeOSDB extends Dexie {
   expenses!: Table<Expense, string>
   budgets!: Table<Budget, string>
   workoutPlans!: Table<WorkoutPlan, string>
+  thoughts!: Table<Thought, string>
+  alarms!: Table<Alarm, string>
   constructor(name = 'lifeos') {
     super(name)
     this.version(1).stores({
@@ -174,6 +186,10 @@ class LifeOSDB extends Dexie {
     this.version(7).stores({
       expenses: 'id, date, category, updatedAt, deletedAt, dirty',
       budgets: 'id, updatedAt, deletedAt, dirty'
+    })
+    this.version(8).stores({
+      thoughts: 'id, date, [date+hour], tone, updatedAt, deletedAt, dirty',
+      alarms: 'id, enabled, updatedAt, deletedAt, dirty'
     })
   }
 }

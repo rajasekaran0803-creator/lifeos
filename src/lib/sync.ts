@@ -17,7 +17,8 @@ export const syncedTables = (): Synced[] => [
   { kind: 'project', table: db.projects }, { kind: 'note', table: db.notes }, { kind: 'journal', table: db.journal },
   { kind: 'goodThing', table: db.goodThings }, { kind: 'learning', table: db.learning }, { kind: 'wish', table: db.wishes },
   { kind: 'workout', table: db.workouts }, { kind: 'workoutPlan', table: db.workoutPlans },
-  { kind: 'expense', table: db.expenses }, { kind: 'budget', table: db.budgets }
+  { kind: 'expense', table: db.expenses }, { kind: 'budget', table: db.budgets },
+  { kind: 'thought', table: db.thoughts }, { kind: 'alarm', table: db.alarms }
 ]
 
 const LAST = 'lastSyncAt'

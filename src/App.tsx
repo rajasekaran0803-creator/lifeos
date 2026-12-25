@@ -20,6 +20,13 @@ import { Wishes } from './pages/Wishes'
 import { Workouts } from './pages/Workouts'
 import { Expenses } from './pages/Expenses'
 import { Review } from './pages/Review'
+import { Login, Splash } from './pages/Login'
+import { useSync } from './store/sync'
+import { syncConfigured } from './lib/supabase'
+import { Thoughts } from './pages/Thoughts'
+import { Timer } from './pages/Timer'
+import { RingModal } from './components/RingModal'
+import { useScheduler } from './lib/ring'
 import { More } from './pages/More'
 import { Settings } from './pages/Settings'
 
@@ -29,7 +36,14 @@ import { TaskDrawer } from './components/TaskDrawer'
 
 const qc = new QueryClient()
 export default function App() {
+  useScheduler()
+  const { ready, session, skipped, recovery } = useSync()
   useEffect(() => { const id = startReminders(); return () => clearInterval(id) }, [])
+  if (syncConfigured) {
+    if (!ready) return <Splash />
+    if (recovery) return <Login recovery />
+    if (!session && !skipped) return <Login />
+  }
   return (
     <QueryClientProvider client={qc}>
       <BrowserRouter basename={import.meta.env.BASE_URL}>
@@ -52,11 +66,13 @@ export default function App() {
             <Route path="workouts" element={<Workouts />} />
             <Route path="expenses" element={<Expenses />} />
             <Route path="review" element={<Review />} />
+            <Route path="thoughts" element={<Thoughts />} />
+            <Route path="timer" element={<Timer />} />
             <Route path="more" element={<More />} />
             <Route path="settings" element={<Settings />} />
           </Route>
         </Routes>
-        <TaskDrawer /><SearchPalette /><Toasts />
+        <TaskDrawer /><SearchPalette /><Toasts /><RingModal />
       </BrowserRouter>
     </QueryClientProvider>
   )

@@ -63,3 +63,25 @@ export async function setBudget(amount: number) {
   if (rows[0]) return amount > 0 ? db.budgets.update(rows[0].id, { amount, updatedAt: t, dirty: 1 }) : db.budgets.update(rows[0].id, { deletedAt: t, updatedAt: t, dirty: 1 })
   if (amount > 0) { const b: Budget = { id: newId(), category: 'all', amount, createdAt: t, updatedAt: t, dirty: 1 }; await db.budgets.add(b) }
 }
+
+// ---- Thoughts (one check-in per date + hour; saving again replaces it)
+import type { Alarm, Thought, ThoughtTone } from './index'
+export async function saveThought(tone: ThoughtTone, p: { note?: string; reframe?: string; date?: string; hour?: number } = {}) {
+  const d = new Date(); const date = p.date ?? todayISO(); const hour = p.hour ?? d.getHours()
+  const note = p.note?.trim() || undefined, reframe = tone === 'negative' ? p.reframe?.trim() || undefined : undefined
+  const old = (await db.thoughts.where('[date+hour]').equals([date, hour]).toArray()).find((x) => !x.deletedAt)
+  if (old) { await db.thoughts.update(old.id, { tone, note, reframe, updatedAt: now(), dirty: 1 }); return { ...old, tone, note, reframe } }
+  const t = now(); const th: Thought = { id: newId(), date, hour, tone, note, reframe, createdAt: t, updatedAt: t, dirty: 1 }
+  await db.thoughts.add(th); return th
+}
+export const deleteThought = (id: string) => db.thoughts.update(id, { deletedAt: now(), updatedAt: now(), dirty: 1 })
+export const restoreThought = (id: string) => db.thoughts.update(id, { deletedAt: undefined, updatedAt: now(), dirty: 1 })
+
+// ---- Alarms
+export async function addAlarm(label: string, time: string, days: number[] = []) {
+  const t = now(); const a: Alarm = { id: newId(), label: label.trim() || 'Alarm', time, days: [...days].sort(), enabled: true, createdAt: t, updatedAt: t, dirty: 1 }
+  await db.alarms.add(a); return a
+}
+export const updateAlarm = (id: string, p: Partial<Alarm>) => db.alarms.update(id, { ...p, updatedAt: now(), dirty: 1 })
+export const deleteAlarm = (id: string) => updateAlarm(id, { deletedAt: now() })
+export const restoreAlarm = (id: string) => updateAlarm(id, { deletedAt: undefined })
